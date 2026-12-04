@@ -90,7 +90,7 @@ import Health from './page/Health';
 import AdminApp from './admin/AdminApp';
 import CmsPage from './page/CmsPage';
 import Chatbot from './components/Chatbot';
-import Contact from './page/contact';
+import Contact from './page/Contact';
 
 
 

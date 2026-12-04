@@ -46,7 +46,7 @@ const Header = () => {
     { title: 'Smart Class', path: '/SmartClass' },
     { title: 'Conference Room', path: '/Conference' },
     { title: 'Seminar Hall', path: '/Seminar' },
-    { title: 'Contact', path: '/contact' },
+    { title: 'Contact', path: '/Contact' },
   ]), []);
 
   const handleSearch = (event) => {
