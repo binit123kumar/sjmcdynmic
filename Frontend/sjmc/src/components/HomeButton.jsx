@@ -1,11 +1,16 @@
 import React from 'react';
-import { Link } from 'react-router-dom'; // Import Link from React Router
+import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHome } from '@fortawesome/free-solid-svg-icons'; // Assuming you're using Font Awesome icons
+import { faHome } from '@fortawesome/free-solid-svg-icons';
 
 import './sjmc-theme.css';
 
 function HomeButton() {
+  const { pathname } = useLocation();
+
+  // Home page par button aur uska icon dono hide
+  if (pathname === '/') return null;
+
   return (
     <Link to="/" style={{ textDecoration: 'none' }}>
       <button
