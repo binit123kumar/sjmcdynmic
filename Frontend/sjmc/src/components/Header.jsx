@@ -72,10 +72,10 @@ const Header = () => {
           </div>
           <div>
             <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">AKU Portal</a>
-            <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">RTI</a>
-            <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">Alumni</a>
-            <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">Careers</a>
-            <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">Feedback</a>
+            <a href="https://akubihar.ac.in/rti/rti.aspx" target="_blank" rel="noreferrer">RTI</a>
+            <a href="https://akubihar.ac.in/Alumni/alumniHome.aspx" target="_blank" rel="noreferrer">Alumni</a>
+            <a href="https://akubihar.ac.in/Administration/Recruitments.aspx" target="_blank" rel="noreferrer">Careers</a>
+            <a href="https://akubihar.ac.in/Administration/FeedBack.aspx" target="_blank" rel="noreferrer">Feedback</a>
             {settings?.facebook && <a href={settings.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><i className="fa fa-facebook"></i></a>}
             {settings?.twitter && <a href={settings.twitter} target="_blank" rel="noreferrer" aria-label="Twitter"><i className="fa fa-twitter"></i></a>}
             {settings?.youTube && <a href={settings.youTube} target="_blank" rel="noreferrer" aria-label="YouTube"><i className="fa fa-youtube"></i></a>}
