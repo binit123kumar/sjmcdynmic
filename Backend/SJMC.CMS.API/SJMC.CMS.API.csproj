@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <ServerGarbageCollector>false</ServerGarbageCollector>
     <Nullable>annotations</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>cfe03205-80a6-4deb-b471-ca32883a21fa</UserSecretsId>
