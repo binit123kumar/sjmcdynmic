@@ -52,7 +52,7 @@ const Footer = () => {
                         <Link to="/Library">Library</Link>
                         <Link to="/page14">eResources</Link>
                         <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">AKU Portal</a>
-                        <a href="https://akubihar.ac.in" target="_blank" rel="noreferrer">Alumni</a>
+                        <a href="https://akubihar.ac.in/Alumni/alumniHome.aspx" target="_blank" rel="noreferrer">Alumni</a>
                     </div>
 
                     {/* Academic links */}

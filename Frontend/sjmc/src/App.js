@@ -90,6 +90,7 @@ import Health from './page/Health';
 import AdminApp from './admin/AdminApp';
 import CmsPage from './page/CmsPage';
 import Chatbot from './components/Chatbot';
+import Contact from './page/Contact';
 
 
 
@@ -213,6 +214,7 @@ function App() {
           <Route path="/News6" element={<News6 />} />
           <Route path="/News7" element={<News7 />} />
           <Route path="/admin/*" element={<AdminApp />} />
+          <Route path="/Contact" element={<Contact />} />
           <Route path="/content/:slug" element={<CmsPage />} />
           <Route path="*" element={<CmsPage />} />
 
