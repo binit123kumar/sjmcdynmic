@@ -30,7 +30,7 @@ import Page20 from './page/Page20';
 import Page21 from './page/Page21';
 import Page22 from './page/Page22';
 import Page23 from './page/Page23';
-import Page24 from './page/Page24';
+import Gallery from './page/Gallery';
 import Page25 from './page/Page25';
 import Page26 from './page/Page26';
 import Page27 from './page/Page27';
@@ -152,7 +152,8 @@ function App() {
           <Route path="/Refresher_training" element={<Page21 />} />
           <Route path="/Student_activities" element={<Page22 />} />
           <Route path="/AdvisoryCommittee" element={<Page23 />} />
-          <Route path="/Some_moments" element={<Page24 />} />
+          <Route path="/Gallery" element={<Gallery />} />
+<Route path="/Some_moments" element={<Gallery />} />
           <Route path="/Consultant" element={<Page25 />} />
           <Route path="/Page26" element={<Page26 />} />
           <Route path="/Page27" element={<Page27 />} />

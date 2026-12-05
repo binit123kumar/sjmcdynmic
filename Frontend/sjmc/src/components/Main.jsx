@@ -29,14 +29,14 @@ const MainContent = () => {
     useEffect(() => {
         let mounted = true;
 
-        fetch(`${API_BASE}/api/gallery?activeOnly=true`)
+                fetch(`${API_BASE}/api/galleryalbums?activeOnly=true&limit=8`)
             .then((response) => {
                 if (!response.ok) throw new Error('Unable to load gallery.');
                 return response.json();
             })
             .then((json) => {
                 if (!mounted) return;
-                setGalleryItems((json.data || []).filter((item) => item.isActive));
+                setGalleryItems(json.data || []);
             })
             .catch(() => {
                 if (mounted) setGalleryError('Gallery is temporarily unavailable.');
@@ -358,41 +358,71 @@ const MainContent = () => {
                 </div>
             </section>
 
-            {/* ================= GALLERY ================= */}
-            <section className="sjmc-section sjmc-section-alt">
-                <div className="container">
-                    <div className="d-flex justify-content-between align-items-end mb-4">
-                        <div>
-                            <h2 className="sjmc-section-title mb-0 text-start">Our Gallery</h2>
-                            <p className="sjmc-section-sub mb-0 text-start">Campus, media production, events and student life at SJMC</p>
-                        </div>
-                        <Link to="/Some_moments" className="sjmc-viewall">View All &rarr;</Link>
+          
+{/* ================= GALLERY ================= */}
+<section className="sjmc-section sjmc-section-alt">
+    <div className="container">
+
+        <div className="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 className="sjmc-section-title mb-0 text-start">
+                    Our Gallery
+                </h2>
+                <p className="sjmc-section-sub mb-0 text-start">
+                    Campus, media production, events and student life at SJMC
+                </p>
+            </div>
+
+            <Link to="/Gallery" className="sjmc-viewall">
+                View All &rarr;
+            </Link>
+        </div>
+
+        {galleryLoading && (
+            <p className="text-center text-muted">Loading gallery...</p>
+        )}
+
+        {galleryError && (
+            <p className="text-center text-muted">{galleryError}</p>
+        )}
+
+        {!galleryLoading && !galleryError && galleryItems.length === 0 && (
+            <p className="text-center text-muted">
+                No gallery albums available.
+            </p>
+        )}
+
+        <div className="row g-3">
+            {!galleryLoading && !galleryError &&
+                galleryItems.slice(0, 8).map((item) => (
+                    <div className="col-6 col-md-3" key={item.id}>
+                        <NavLink to="/Gallery" className="sjmc-gallery-item">
+                            <img
+                                src={`${API_BASE}${item.coverImagePath}`}
+                                alt={item.title}
+                                loading="lazy"
+                            />
+
+                            <span className="sjmc-gallery-caption">
+                                <i className="fa fa-camera me-1"></i>
+                                {item.title || 'SJMC Moments'}
+                            </span>
+                        </NavLink>
                     </div>
-                    {galleryLoading && <p className="text-center text-muted">Loading gallery...</p>}
-                    {galleryError && <p className="text-center text-muted">{galleryError}</p>}
-                    {!galleryLoading && !galleryError && galleryItems.length === 0 && (
-                        <p className="text-center text-muted">No gallery items available.</p>
-                    )}
-                    <div className="row g-3">
-                        {!galleryLoading && !galleryError && galleryItems.slice(0, 6).map((item, index) => (
-                            <div className={index === 0 ? 'col-12 col-md-6 sjmc-gallery-featured' : 'col-6 col-md-3'} key={item.id}>
-                                <NavLink to={item.linkUrl || '/Some_moments'} className="sjmc-gallery-item">
-                                    <img src={`${API_BASE}${item.imagePath}`} alt={item.altText || item.title} loading="lazy" />
-                                    <span className="sjmc-gallery-caption">
-                                        <i className="fa fa-camera me-1"></i>
-                                        {item.title || 'SJMC Moments'}
-                                    </span>
-                                </NavLink>
-                            </div>
-                        ))}
-                    </div>
-                    {!galleryLoading && !galleryError && galleryItems.length > 0 && (
-                        <div className="text-center mt-4">
-                            <Link to="/Some_moments" className="sjmc-btn-purple">View Full Gallery</Link>
-                        </div>
-                    )}
-                </div>
-            </section>
+                ))}
+        </div>
+
+        {!galleryLoading && !galleryError && galleryItems.length > 0 && (
+            <div className="text-center mt-4">
+                <Link to="/Gallery" className="sjmc-btn-purple">
+                    View Full Gallery
+                </Link>
+            </div>
+        )}
+
+    </div>
+</section>
+
 
             {/* ================= FEATURE STRIP — WHY CHOOSE SJMC ================= */}
             <section className="sjmc-feature-strip">

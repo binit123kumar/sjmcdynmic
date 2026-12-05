@@ -2,12 +2,19 @@ import { useEffect, useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import client from '../api/client';
 import { modules } from '../config/modules';
+import AlbumsPage from './AlbumsPage';
 import DataTable from '../components/DataTable';
 import FormModal from '../components/FormModal';
 import ViewDrawer from '../components/ViewDrawer';
 import ConfirmDialog from '../components/ConfirmDialog';
 
 export default function ModulePage() {
+  const { moduleKey } = useParams();
+  if (moduleKey === 'galleryalbums') return <AlbumsPage />;
+  return <GenericModulePage />;
+}
+
+function GenericModulePage() {
   const { moduleKey } = useParams();
   const config = modules[moduleKey];
 

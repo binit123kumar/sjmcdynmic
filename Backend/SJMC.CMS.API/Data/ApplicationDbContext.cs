@@ -11,6 +11,8 @@ namespace SJMC.CMS.API.Data
         public DbSet<Faculty> Faculties => Set<Faculty>();
         public DbSet<Staff> Staffs => Set<Staff>();
         public DbSet<GalleryItem> GalleryItems => Set<GalleryItem>();
+        public DbSet<GalleryAlbum> GalleryAlbums => Set<GalleryAlbum>();
+        public DbSet<GalleryAlbumPhoto> GalleryAlbumPhotos => Set<GalleryAlbumPhoto>();
         public DbSet<NewsItem> NewsItems => Set<NewsItem>();
         public DbSet<EventItem> EventItems => Set<EventItem>();
         public DbSet<NoticeItem> NoticeItems => Set<NoticeItem>();
@@ -30,6 +32,15 @@ namespace SJMC.CMS.API.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+            // Gallery Album - Multiple Photos Relationship
+            modelBuilder.Entity<GalleryAlbum>()
+                .HasMany(x => x.Photos)
+                .WithOne()
+                .HasForeignKey(x => x.AlbumId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<GalleryAlbumPhoto>()
+                .HasIndex(x => x.AlbumId);
 
             modelBuilder.Entity<SiteSetting>().HasData(new SiteSetting
             {

@@ -63,6 +63,45 @@ namespace SJMC.CMS.API.Models
         [MaxLength(300)] public string? LinkUrl { get; set; }
         public DateTime UploadedDate { get; set; } = DateTime.UtcNow;
     }
+    // One record represents one complete Gallery Album.
+    public class GalleryAlbum : BaseEntity
+    {
+        [Required, MaxLength(200)]
+        public string Title { get; set; } = string.Empty;
+
+        [MaxLength(100)]
+        public string? Category { get; set; }
+
+        public string? Description { get; set; }
+
+        // First uploaded photo will be used as the album cover.
+        [Required]
+        public string CoverImagePath { get; set; } = string.Empty;
+
+        public ICollection<GalleryAlbumPhoto> Photos { get; set; }
+            = new List<GalleryAlbumPhoto>();
+    }
+
+    // All photos belonging to one album.
+    public class GalleryAlbumPhoto : BaseEntity
+    {
+        public int AlbumId { get; set; }
+
+        [Required]
+        public string ImagePath { get; set; } = string.Empty;
+
+        [MaxLength(255)]
+        public string? OriginalFileName { get; set; }
+
+        [MaxLength(255)]
+        public string? StoredFileName { get; set; }
+
+        [MaxLength(500)]
+        public string? AltText { get; set; }
+
+        public DateTime UploadedDate { get; set; } = DateTime.UtcNow;
+    }
+
 
     public class NewsItem : BaseEntity
     {
