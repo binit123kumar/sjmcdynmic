@@ -22,7 +22,7 @@ namespace SJMC.CMS.API.Controllers
             _fileService = fileService;
         }
 
-        // List of albums (cover + photo count). Photos are not included.
+        // List of albums (cover + event date + photo count). Photos are not included.
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] bool activeOnly = false, [FromQuery] int? limit = null)
         {
@@ -43,6 +43,7 @@ namespace SJMC.CMS.API.Controllers
                     x.Title,
                     x.Category,
                     x.Description,
+                    x.EventDate,
                     x.CoverImagePath,
                     x.DisplayOrder,
                     x.IsActive,
@@ -98,6 +99,7 @@ namespace SJMC.CMS.API.Controllers
                 Title = dto.Title.Trim(),
                 Category = dto.Category,
                 Description = dto.Description,
+                EventDate = dto.EventDate,
                 DisplayOrder = dto.DisplayOrder,
                 IsActive = dto.IsActive,
                 CoverImagePath = saved[coverIndex].Path,
@@ -124,7 +126,7 @@ namespace SJMC.CMS.API.Controllers
             return Ok(ApiResponse<GalleryAlbum>.Ok(album, "Album created successfully."));
         }
 
-        // Edit album details, add more photos, change cover.
+        // Edit album details, event date, add more photos, change cover.
         [HttpPut("{id}"), Authorize(Roles = "Admin")]
         [RequestSizeLimit(200_000_000)]
         public async Task<IActionResult> Update(int id, [FromForm] GalleryAlbumFormDto dto)
@@ -158,6 +160,7 @@ namespace SJMC.CMS.API.Controllers
             album.Title = dto.Title.Trim();
             album.Category = dto.Category;
             album.Description = dto.Description;
+            album.EventDate = dto.EventDate;
             album.DisplayOrder = dto.DisplayOrder;
             album.IsActive = dto.IsActive;
             album.UpdatedAt = DateTime.UtcNow;
@@ -271,6 +274,10 @@ namespace SJMC.CMS.API.Controllers
         public string Title { get; set; } = string.Empty;
         public string? Category { get; set; }
         public string? Description { get; set; }
+
+        // Date when the event represented by this album took place.
+        public DateTime? EventDate { get; set; }
+
         public int DisplayOrder { get; set; } = 1;
         public bool IsActive { get; set; } = true;
 

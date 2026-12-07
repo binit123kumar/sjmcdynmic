@@ -211,3 +211,118 @@
   .admin-app .sidebar.open { transform: translateX(0); }
   .admin-app .form-grid { grid-template-columns: 1fr; }
 }
+/* Add this block at the END of the admin stylesheet that contains .admin-app .sidebar. */
+
+.admin-app .sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  width: min(250px, 85vw);
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  transform: translateX(0);
+  transition: transform 0.22s ease;
+  box-shadow: 8px 0 28px rgba(16, 28, 64, 0.12);
+}
+
+.admin-app .sidebar:not(.open) {
+  transform: translateX(-105%);
+}
+
+.admin-app .sidebar-menu-toggle {
+  position: fixed;
+  top: 14px;
+  left: 12px;
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid #dce2ee;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #101c40;
+  box-shadow: 0 3px 12px rgba(16, 28, 64, 0.16);
+  transition: left 0.22s ease, background 0.15s ease;
+}
+
+.admin-app .sidebar-menu-toggle.is-open {
+  left: calc(min(250px, 85vw) - 48px);
+}
+
+.admin-app .sidebar-menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.admin-app .sidebar-menu-toggle:hover {
+  background: #f2f5fb;
+}
+
+.admin-app .sidebar-menu-toggle:focus-visible,
+.admin-app .sidebar-backdrop:focus-visible {
+  outline: 3px solid rgba(47, 111, 237, 0.45);
+  outline-offset: 2px;
+}
+
+.admin-app .sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  border: 0;
+  border-radius: 0;
+  background: rgba(8, 17, 37, 0.38);
+}
+
+.admin-app .topbar {
+  padding-left: 64px; /* leave room for the always-visible three-line menu button */
+}
+
+.admin-app .main-col {
+  min-width: 0;
+  width: 100%;
+  transition: margin-left 0.22s ease, width 0.22s ease;
+}
+
+/* On desktop, the content shifts beside the open sidebar. Hiding it gives the full width back. */
+@media (min-width: 901px) {
+  .admin-app .app-shell:has(.sidebar.open) .main-col {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+}
+
+/* On half-screen, tablet and mobile layouts, the menu behaves as an overlay drawer. */
+@media (max-width: 900px) {
+  .admin-app .sidebar {
+    width: min(250px, 85vw);
+    position: fixed;
+    z-index: 50;
+  }
+
+  .admin-app .sidebar-backdrop {
+    display: block;
+  }
+
+  .admin-app .app-shell:has(.sidebar.open) .main-col {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .admin-app .topbar {
+    padding-left: 64px;
+    padding-right: 14px;
+  }
+
+  .admin-app .page-content {
+    padding: 18px 14px;
+  }
+}

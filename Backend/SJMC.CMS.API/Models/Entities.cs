@@ -73,6 +73,7 @@ namespace SJMC.CMS.API.Models
         public string? Category { get; set; }
 
         public string? Description { get; set; }
+        public DateTime? EventDate { get; set; }
 
         // First uploaded photo will be used as the album cover.
         [Required]

@@ -5,7 +5,26 @@ import client from '../api/client';
 const FILE_BASE = (client.defaults.baseURL || '').replace(/\/api\/?$/, '');
 const imgUrl = (p) => (!p ? '' : /^https?:/i.test(p) ? p : `${FILE_BASE}${p.startsWith('/') ? '' : '/'}${p}`);
 
-const emptyForm = { title: '', category: '', description: '', displayOrder: 1, isActive: true };
+const emptyForm = {
+  title: '',
+  category: '',
+  eventDate: '',
+  description: '',
+  displayOrder: 1,
+  isActive: true,
+};
+
+function formatEventDate(value) {
+  if (!value) return '—';
+  const dateOnly = String(value).slice(0, 10);
+  const [year, month, day] = dateOnly.split('-').map(Number);
+  if (!year || !month || !day) return '—';
+  return new Date(year, month - 1, day).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  });
+}
 
 export default function AlbumsPage() {
   const [albums, setAlbums] = useState([]);
@@ -55,6 +74,7 @@ export default function AlbumsPage() {
       setForm({
         title: d.title || '',
         category: d.category || '',
+        eventDate: d.eventDate ? String(d.eventDate).slice(0, 10) : '',
         description: d.description || '',
         displayOrder: d.displayOrder ?? 1,
         isActive: d.isActive,
@@ -77,6 +97,7 @@ export default function AlbumsPage() {
     setForm(emptyForm);
     setFiles([]);
     setExisting([]);
+    setCoverPhotoId(null);
   }
 
   async function handleSave(e) {
@@ -90,6 +111,7 @@ export default function AlbumsPage() {
     fd.append('Description', form.description || '');
     fd.append('DisplayOrder', form.displayOrder);
     fd.append('IsActive', form.isActive);
+    if (form.eventDate) fd.append('EventDate', form.eventDate);
     files.forEach((f) => fd.append('Photos', f));
 
     if (editingId) {
@@ -174,21 +196,30 @@ export default function AlbumsPage() {
                 <input className="form-control" value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })} />
               </div>
-              <div className="col-12">
-                <label className="form-label">Description</label>
-                <textarea className="form-control" rows={2} value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              <div className="col-md-4">
+                <label className="form-label">Event Date</label>
+                <input
+                  type="date"
+                  className="form-control"
+                  value={form.eventDate}
+                  onChange={(e) => setForm({ ...form, eventDate: e.target.value })}
+                />
               </div>
-              <div className="col-md-3">
+              <div className="col-md-4">
                 <label className="form-label">Display Order</label>
                 <input type="number" className="form-control" value={form.displayOrder}
                   onChange={(e) => setForm({ ...form, displayOrder: e.target.value })} />
               </div>
-              <div className="col-md-3 d-flex align-items-end">
+              <div className="col-md-4 d-flex align-items-end">
                 <label>
                   <input type="checkbox" checked={form.isActive}
                     onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Active
                 </label>
+              </div>
+              <div className="col-12">
+                <label className="form-label">Description</label>
+                <textarea className="form-control" rows={2} value={form.description}
+                  onChange={(e) => setForm({ ...form, description: e.target.value })} />
               </div>
 
               {editingId && existing.length > 0 && (
@@ -230,7 +261,7 @@ export default function AlbumsPage() {
                   <div style={{ marginBottom: 8 }}>Jis photo ko Cover banana hai uspar tick karo:</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                     {files.map((f, i) => (
-                      <label key={i} style={{ width: 110, textAlign: 'center', cursor: 'pointer' }}>
+                      <label key={`${f.name}-${i}`} style={{ width: 110, textAlign: 'center', cursor: 'pointer' }}>
                         <img src={URL.createObjectURL(f)} alt=""
                           style={{ width: 110, height: 80, objectFit: 'cover', borderRadius: 8,
                             border: i === coverIndex ? '3px solid #e8590c' : '1px solid #ddd' }} />
@@ -268,7 +299,7 @@ export default function AlbumsPage() {
         ) : (
           <table className="table align-middle">
             <thead>
-              <tr><th>Cover</th><th>Title</th><th>Photos</th><th>Order</th><th>Status</th><th>Actions</th></tr>
+              <tr><th>Cover</th><th>Title</th><th>Event Date</th><th>Photos</th><th>Order</th><th>Status</th><th>Actions</th></tr>
             </thead>
             <tbody>
               {albums.map((a) => (
@@ -276,6 +307,7 @@ export default function AlbumsPage() {
                   <td><img src={imgUrl(a.coverImagePath)} alt=""
                     style={{ width: 80, height: 56, objectFit: 'cover', borderRadius: 6 }} /></td>
                   <td>{a.title}</td>
+                  <td>{formatEventDate(a.eventDate)}</td>
                   <td>{a.photoCount}</td>
                   <td>{a.displayOrder}</td>
                   <td>
