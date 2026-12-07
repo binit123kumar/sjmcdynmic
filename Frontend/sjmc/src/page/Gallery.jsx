@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Home from '../components/HomeButton';
 import { API_BASE } from '../utils/api';
 
+
 function Gallery() {
+  const navigate = useNavigate();
   const [albums, setAlbums] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -47,6 +50,13 @@ function Gallery() {
       <Home />
 
       <div className="container">
+                {!selectedAlbum && (
+          <div className="mb-3">
+            <button className="btn btn-outline-secondary" onClick={() => navigate(-1)}>
+              ← Back
+            </button>
+          </div>
+        )}
         <h2 className="text-center mb-4" style={{ color: '#54217d', fontWeight: 800 }}>
           {selectedAlbum ? selectedAlbum.title : 'SJMC Gallery'}
         </h2>

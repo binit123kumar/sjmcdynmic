@@ -412,13 +412,7 @@ const MainContent = () => {
                 ))}
         </div>
 
-        {!galleryLoading && !galleryError && galleryItems.length > 0 && (
-            <div className="text-center mt-4">
-                <Link to="/Gallery" className="sjmc-btn-purple">
-                    View Full Gallery
-                </Link>
-            </div>
-        )}
+     
 
     </div>
 </section>
