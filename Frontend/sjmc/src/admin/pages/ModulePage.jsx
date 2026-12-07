@@ -10,7 +10,7 @@ import ConfirmDialog from '../components/ConfirmDialog';
 
 export default function ModulePage() {
   const { moduleKey } = useParams();
-  if (moduleKey === 'galleryalbums') return <AlbumsPage />;
+    if (moduleKey === 'gallery') return <AlbumsPage />;
   return <GenericModulePage />;
 }
 

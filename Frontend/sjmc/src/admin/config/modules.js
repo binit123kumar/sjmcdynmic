@@ -176,17 +176,7 @@ export const modules = {
       { key: 'status', label: 'Status' },
     ],
   },
-    galleryalbums: {
-    key: 'galleryalbums',
-    label: 'Gallery Albums',
-    icon: 'bi-collection',
-    color: '#8b5cf6',
-    endpoint: '/galleryalbums',
-    titleField: 'title',
-    imageField: 'coverImagePath',
-    fields: [],
-    columns: [],
-  },
+  
 
   news: {
     key: 'news',

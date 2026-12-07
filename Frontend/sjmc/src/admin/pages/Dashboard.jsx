@@ -9,21 +9,25 @@ export default function Dashboard() {
   const [errorMsg, setErrorMsg] = useState('');
 
   useEffect(() => {
-    (async () => {
-      try {
-        const res = await client.get('/dashboard/counts');
-        setCounts(res.data.data || {});
-      } catch (err) {
-        setErrorMsg(err?.response?.data?.message || 'Could not load dashboard counts. Is the backend running?');
-      } finally {
-        setLoading(false);
-      }
-    })();
+    loadCounts();
   }, []);
 
-  // Backend DashboardCountsDto uses PascalCase-ish camelCase keys like
-  // "about", "faculty", "staff", "gallery", "news", "events", "notice",
-  // "slider", "courses", "downloads", "publications", "applications"
+  async function loadCounts() {
+    try {
+      setErrorMsg('');
+      const res = await client.get('/dashboard/counts');
+      setCounts(res?.data?.data || {});
+    } catch (err) {
+      setErrorMsg(
+        err?.response?.data?.message ||
+          err?.message ||
+          'Dashboard counts could not be loaded.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
   function countFor(key) {
     return counts[key] ?? 0;
   }
@@ -35,43 +39,52 @@ export default function Dashboard() {
       </div>
 
       {errorMsg && (
-        <div className="login-error" style={{ marginBottom: 18 }}>{errorMsg}</div>
+        <div className="alert alert-warning" role="alert">
+          {errorMsg}
+        </div>
       )}
 
       <div className="dash-grid">
         {moduleList.map((m) => (
           <div className="dash-card" key={m.key}>
             <div className="dash-card-top">
-              <div className="dash-icon" style={{ background: m.color }}>
-                <i className={`bi ${m.icon}`} />
+              <div
+                className="dash-icon"
+                style={{ background: m.color || '#334155' }}
+              >
+                <i className={`bi ${m.icon || 'bi-grid'}`} aria-hidden="true" />
               </div>
-              <div className="dash-count">{loading ? '—' : countFor(m.key)}</div>
+              <div className="dash-count">
+                {loading ? '—' : countFor(m.key)}
+              </div>
             </div>
+
             <h3>{m.label}</h3>
+
             <div className="dash-status">
-              <span className="status-pill active">
-                <i className="bi bi-check-circle-fill" /> Active
-              </span>
-              <Link to={`/admin/${m.key}`} className="dash-add-btn" title={`Manage ${m.label}`}>
-                <i className="bi bi-plus-lg" />
-              </Link>
+              <span className="status-pill active">Active</span>
             </div>
           </div>
         ))}
 
         <div className="dash-card">
           <div className="dash-card-top">
-            <div className="dash-icon" style={{ background: '#6b7280' }}>
-              <i className="bi bi-gear" />
+            <div className="dash-icon" style={{ background: '#475569' }}>
+              <i className="bi bi-gear" aria-hidden="true" />
             </div>
           </div>
+
           <h3>Settings</h3>
+
           <div className="dash-status">
-            <span className="status-pill active">
-              <i className="bi bi-check-circle-fill" /> Active
-            </span>
-            <Link to="/admin/settings" className="dash-add-btn" title="Site Settings">
-              <i className="bi bi-arrow-right" />
+            <span className="status-pill active">Manage</span>
+            <Link
+              to="/admin/settings"
+              className="dash-add-btn"
+              title="Open Settings"
+              aria-label="Open Settings"
+            >
+              <i className="bi bi-arrow-right" aria-hidden="true" />
             </Link>
           </div>
         </div>
