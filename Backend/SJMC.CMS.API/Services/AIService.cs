@@ -1,43 +1,58 @@
-
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace SJMC.CMS.API.Services
 {
     public class AIService : IAIService
     {
         private readonly HttpClient _http;
+        private readonly ILogger<AIService> _logger;
         private readonly string? _apiKey;
         private readonly string _baseUrl;
         private readonly string _model;
         private readonly int _timeoutSeconds;
 
-        public AIService(HttpClient http, IConfiguration config)
+        public AIService(
+            HttpClient http,
+            IConfiguration config,
+            ILogger<AIService> logger)
         {
             _http = http;
+            _logger = logger;
 
-            _apiKey = config["AI:ApiKey"];
+            _apiKey = config["AI:ApiKey"]?.Trim();
 
-            _baseUrl = (
-                config["AI:BaseUrl"] ?? "https://api.openai.com/v1"
-            ).TrimEnd('/');
+            var configuredBaseUrl = config["AI:BaseUrl"];
+            _baseUrl = string.IsNullOrWhiteSpace(configuredBaseUrl)
+                ? "https://api.openai.com/v1"
+                : configuredBaseUrl.Trim().TrimEnd('/');
 
-            _model = string.IsNullOrWhiteSpace(config["AI:Model"])
+            var configuredModel = config["AI:Model"];
+            _model = string.IsNullOrWhiteSpace(configuredModel)
                 ? "gpt-4o-mini"
-                : config["AI:Model"]!;
+                : configuredModel.Trim();
 
-            if (!int.TryParse(config["AI:TimeoutSeconds"], out _timeoutSeconds))
+            _timeoutSeconds = int.TryParse(config["AI:TimeoutSeconds"], out var timeout)
+                ? Math.Clamp(timeout, 5, 120)
+                : 45;
+
+            if (!IsAvailable)
             {
-                _timeoutSeconds = 45;
+                _logger.LogWarning(
+                    "AI service is disabled because configuration key AI:ApiKey is missing or empty.");
             }
-
-            _timeoutSeconds = Math.Clamp(_timeoutSeconds, 5, 120);
+            else
+            {
+                _logger.LogInformation(
+                    "AI service configuration is present. Configured model: {Model}.",
+                    _model);
+            }
         }
 
-        public bool IsAvailable =>
-            !string.IsNullOrWhiteSpace(_apiKey);
+        public bool IsAvailable => !string.IsNullOrWhiteSpace(_apiKey);
 
         public async Task<string?> GenerateContentAsync(string prompt)
         {
@@ -137,23 +152,20 @@ namespace SJMC.CMS.API.Services
             try
             {
                 using var timeout = new CancellationTokenSource(
-                    TimeSpan.FromSeconds(_timeoutSeconds)
-                );
-
-                var messages = new[]
-                {
-                    new
-                    {
-                        role = "user",
-                        content = prompt
-                    }
-                };
+                    TimeSpan.FromSeconds(_timeoutSeconds));
 
                 var payload = new
                 {
                     model = _model,
-                    messages,
-                    max_tokens = 1000,
+                    messages = new[]
+                    {
+                        new
+                        {
+                            role = "user",
+                            content = prompt
+                        }
+                    },
+                    max_tokens = 1200,
                     temperature = 0.7
                 };
 
@@ -161,8 +173,7 @@ namespace SJMC.CMS.API.Services
 
                 using var request = new HttpRequestMessage(
                     HttpMethod.Post,
-                    $"{_baseUrl}/chat/completions"
-                );
+                    $"{_baseUrl}/chat/completions");
 
                 request.Headers.Authorization =
                     new AuthenticationHeaderValue("Bearer", _apiKey);
@@ -170,53 +181,121 @@ namespace SJMC.CMS.API.Services
                 request.Content = new StringContent(
                     json,
                     Encoding.UTF8,
-                    "application/json"
-                );
+                    "application/json");
 
                 using var response = await _http.SendAsync(
                     request,
-                    timeout.Token
-                );
+                    HttpCompletionOption.ResponseHeadersRead,
+                    timeout.Token);
+
+                var responseJson = await response.Content.ReadAsStringAsync(timeout.Token);
 
                 if (!response.IsSuccessStatusCode)
-                    return null;
-
-                var responseJson = await response.Content.ReadAsStringAsync();
-
-                using var document = JsonDocument.Parse(responseJson);
-
-                if (!document.RootElement.TryGetProperty(
-                    "choices", out var choices))
                 {
+                    // Log provider response for diagnosis, but never log the API key or prompt.
+                    _logger.LogWarning(
+                        "AI provider returned HTTP {StatusCode}. Provider response: {ProviderResponse}",
+                        (int)response.StatusCode,
+                        Truncate(responseJson, 1500));
+
                     return null;
                 }
 
-                if (choices.GetArrayLength() == 0)
+                using var document = JsonDocument.Parse(responseJson);
+                var root = document.RootElement;
+
+                if (!root.TryGetProperty("choices", out var choices) ||
+                    choices.ValueKind != JsonValueKind.Array ||
+                    choices.GetArrayLength() == 0)
+                {
+                    _logger.LogWarning(
+                        "AI provider returned HTTP success but no choices were present in its response.");
                     return null;
+                }
 
-                var message = choices[0].GetProperty("message");
+                var firstChoice = choices[0];
 
-                if (!message.TryGetProperty("content", out var content))
+                if (!firstChoice.TryGetProperty("message", out var message) ||
+                    !message.TryGetProperty("content", out var content))
+                {
+                    _logger.LogWarning(
+                        "AI provider response did not contain message.content.");
                     return null;
+                }
 
-                return content.GetString()?.Trim();
+                var answer = ReadMessageContent(content);
+
+                if (string.IsNullOrWhiteSpace(answer))
+                {
+                    _logger.LogWarning(
+                        "AI provider returned an empty message content.");
+                    return null;
+                }
+
+                return answer.Trim();
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException ex)
             {
+                _logger.LogWarning(
+                    ex,
+                    "AI request was cancelled or exceeded the configured timeout of {TimeoutSeconds} seconds.",
+                    _timeoutSeconds);
                 return null;
             }
-            catch (HttpRequestException)
+            catch (HttpRequestException ex)
             {
+                _logger.LogError(ex, "Could not connect to the configured AI provider.");
                 return null;
             }
-            catch (JsonException)
+            catch (JsonException ex)
             {
+                _logger.LogError(ex, "Could not parse the AI provider response as JSON.");
                 return null;
             }
-            catch
+            catch (Exception ex)
             {
+                _logger.LogError(ex, "Unexpected error while generating AI content.");
                 return null;
             }
+        }
+
+        private static string? ReadMessageContent(JsonElement content)
+        {
+            if (content.ValueKind == JsonValueKind.String)
+                return content.GetString();
+
+            // Some compatible providers return content as an array of text blocks.
+            if (content.ValueKind == JsonValueKind.Array)
+            {
+                var textParts = new StringBuilder();
+
+                foreach (var item in content.EnumerateArray())
+                {
+                    if (item.ValueKind == JsonValueKind.Object &&
+                        item.TryGetProperty("text", out var textElement) &&
+                        textElement.ValueKind == JsonValueKind.String)
+                    {
+                        if (textParts.Length > 0)
+                            textParts.AppendLine();
+
+                        textParts.Append(textElement.GetString());
+                    }
+                }
+
+                return textParts.ToString();
+            }
+
+            return null;
+        }
+
+        private static string Truncate(string? value, int maxLength)
+        {
+            if (string.IsNullOrEmpty(value))
+                return string.Empty;
+
+            return value.Length <= maxLength
+                ? value
+                : value[..maxLength] + "...";
         }
     }
 }
