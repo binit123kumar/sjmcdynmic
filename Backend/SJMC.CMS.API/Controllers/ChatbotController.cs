@@ -578,7 +578,7 @@ namespace SJMC.CMS.API.Controllers
                 {
                     Category = category,
                     Title = title,
-                    Description = description,
+                    Description = ToPlainText(description),
                     Url = url,
                     Images = finalImages
                         .Where(x => !string.IsNullOrWhiteSpace(x))
@@ -587,7 +587,37 @@ namespace SJMC.CMS.API.Controllers
                 }
             });
         }
+private static string ToPlainText(string? html)
+{
+    if (string.IsNullOrWhiteSpace(html))
+        return string.Empty;
 
+    // HTML line breaks and paragraph endings
+    string text = Regex.Replace(
+        html,
+        @"<\s*br\s*/?\s*>",
+        "\n",
+        RegexOptions.IgnoreCase);
+
+    text = Regex.Replace(
+        text,
+        @"</\s*(p|div|li|h[1-6])\s*>",
+        "\n",
+        RegexOptions.IgnoreCase);
+
+    // Remove remaining HTML tags
+    text = Regex.Replace(text, @"<[^>]+>", " ");
+
+    // Convert HTML entities into normal characters
+    text = System.Net.WebUtility.HtmlDecode(text);
+
+    // Clean extra spaces and blank lines
+    text = Regex.Replace(text, @"[ \t]+", " ");
+    text = Regex.Replace(text, @" *\n *", "\n");
+    text = Regex.Replace(text, @"\n{3,}", "\n\n");
+
+    return text.Trim();
+}
         private static string Normalize(string text)
         {
             if (string.IsNullOrWhiteSpace(text))
