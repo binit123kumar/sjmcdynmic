@@ -28,12 +28,14 @@ export default function Chatbot() {
 📚 I can help you find information about:
 
 • About SJMC
+• Mission & Vision
 • News & Updates
 • Events & Calendar
 • Courses & Admissions
-• Notices
-• Faculty Information
+• Notices & Downloads
+• Faculty & Staff
 • Gallery & Activities
+• Publications
 • General Website Information
 
 आप हिंदी, English या Hinglish में सवाल पूछ सकते हैं।
@@ -50,8 +52,8 @@ How can I assist you today?`,
     });
   }, [messages, loading]);
 
-  async function send() {
-    const message = input.trim();
+  async function sendText(rawMessage) {
+    const message = rawMessage.trim();
 
     if (!message || loading) return;
 
@@ -106,7 +108,7 @@ How can I assist you today?`,
       const fallbackText =
         results.length > 0
           ? 'Here is the information I found on the SJMC website:'
-          : "I couldn't find a direct answer. Please try another question or contact SJMC.";
+          : "I couldn't find a direct answer. Please try another question.";
 
       setMessages((prev) => [
         ...prev,
@@ -121,15 +123,20 @@ How can I assist you today?`,
         ...prev,
         {
           role: 'bot',
-          text: error.message === 'Failed to fetch'
-            ? 'Unable to connect to the SJMC server. Please try again later.'
-            : 'Sorry, the chatbot is temporarily unavailable. Please try again.',
+          text:
+            error.message === 'Failed to fetch'
+              ? 'Unable to connect to the SJMC server. Please try again later.'
+              : 'Sorry, the chatbot is temporarily unavailable. Please try again.',
           results: [],
         },
       ]);
     } finally {
       setLoading(false);
     }
+  }
+
+  function send() {
+    sendText(input);
   }
 
   function handleKeyDown(e) {
@@ -146,6 +153,16 @@ How can I assist you today?`,
       !link.startsWith('//') &&
       !link.includes('\\')
     );
+  }
+
+  function getAssetUrl(path) {
+    if (!path || typeof path !== 'string') return '';
+
+    if (/^https?:\/\//i.test(path)) {
+      return path;
+    }
+
+    return `${API_BASE.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
   }
 
   return (
@@ -167,7 +184,7 @@ How can I assist you today?`,
                 💬 SJMC Assistant
               </div>
               <div style={styles.subtitle}>
-                AI Powered Website Help
+                Complete Website Information
               </div>
             </div>
 
@@ -197,31 +214,59 @@ How can I assist you today?`,
                   <div style={styles.results}>
                     {m.results.map((result, index) => (
                       <div
-                        key={`${result.source}-${index}`}
+                        key={`${result.category}-${result.title}-${index}`}
                         style={styles.resultCard}
                       >
                         <div style={styles.resultSource}>
-                          {result.source}
+                          {result.category}
                         </div>
 
                         <div style={styles.resultTitle}>
                           {result.title}
                         </div>
 
-                        {result.snippet && (
+                        {result.description && (
                           <div style={styles.resultSnippet}>
-                            {result.snippet}
+                            {result.description}
                           </div>
                         )}
 
-                        {isSafeInternalLink(result.link) && (
+                        {Array.isArray(result.images) &&
+                          result.images.length > 0 && (
+                            <div style={styles.imageGrid}>
+                              {result.images.slice(0, 6).map((image, imageIndex) => (
+                                <img
+                                  key={`${image}-${imageIndex}`}
+                                  src={getAssetUrl(image)}
+                                  alt={`${result.title} ${imageIndex + 1}`}
+                                  style={styles.resultImage}
+                                  loading="lazy"
+                                />
+                              ))}
+                            </div>
+                          )}
+
+                        {isSafeInternalLink(result.url) && (
                           <a
-                            href={result.link}
+                            href={result.url}
                             style={styles.resultLink}
                           >
-                            View Details →
+                            View Website Page →
                           </a>
                         )}
+
+                        <button
+                          type="button"
+                          style={styles.askButton}
+                          disabled={loading}
+                          onClick={() =>
+                            sendText(
+                              `Please give me complete details about ${result.title}`
+                            )
+                          }
+                        >
+                          पूरी जानकारी पूछें →
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -244,7 +289,7 @@ How can I assist you today?`,
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask about news, events, courses..."
+              placeholder="Ask anything about SJMC..."
               maxLength={1000}
               disabled={loading}
             />
@@ -275,8 +320,8 @@ const styles = {
     position: 'fixed',
     bottom: 90,
     right: 20,
-    width: 'min(380px, calc(100vw - 30px))',
-    maxHeight: 'min(550px, calc(100vh - 120px))',
+    width: 'min(400px, calc(100vw - 30px))',
+    maxHeight: 'min(620px, calc(100vh - 120px))',
     background: '#ffffff',
     borderRadius: 16,
     boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
@@ -312,7 +357,7 @@ const styles = {
     flex: 1,
     padding: '14px 16px',
     overflowY: 'auto',
-    maxHeight: 360,
+    maxHeight: 450,
     minHeight: 220,
     display: 'flex',
     flexDirection: 'column',
@@ -326,7 +371,7 @@ const styles = {
     fontSize: 14,
     lineHeight: 1.6,
     whiteSpace: 'pre-wrap',
-    maxWidth: '90%',
+    maxWidth: '95%',
     wordBreak: 'break-word',
   },
 
@@ -366,30 +411,62 @@ const styles = {
   },
 
   resultTitle: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 700,
     color: '#263449',
   },
 
   resultSnippet: {
     fontSize: 12,
-    color: '#64748b',
-    marginTop: 5,
+    color: '#475569',
+    marginTop: 6,
+    whiteSpace: 'pre-wrap',
+    overflowWrap: 'anywhere',
+  },
+
+  imageGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+    gap: 5,
+    marginTop: 10,
+  },
+
+  resultImage: {
+    width: '100%',
+    height: 85,
+    objectFit: 'cover',
+    borderRadius: 6,
+    background: '#e2e8f0',
   },
 
   resultLink: {
     display: 'inline-block',
-    marginTop: 8,
+    marginTop: 9,
     fontSize: 12,
     fontWeight: 700,
     color: '#4f46e5',
     textDecoration: 'none',
   },
 
+  askButton: {
+    display: 'block',
+    width: '100%',
+    marginTop: 9,
+    padding: '9px 10px',
+    border: 'none',
+    borderRadius: 7,
+    background: '#eef2ff',
+    color: '#4338ca',
+    cursor: 'pointer',
+    fontSize: 12,
+    fontWeight: 700,
+    textAlign: 'left',
+  },
+
   inputRow: {
     display: 'flex',
     borderTop: '1px solid #e5e7eb',
-    padding: '12px',
+    padding: 12,
     gap: 8,
     background: '#fff',
   },
@@ -441,7 +518,7 @@ const styles = {
 
   footer: {
     textAlign: 'center',
-    padding: '7px',
+    padding: 7,
     fontSize: 10,
     color: '#94a3b8',
     background: '#fff',
