@@ -154,6 +154,7 @@ function App() {
           <Route path="/AdvisoryCommittee" element={<Page23 />} />
           <Route path="/Gallery" element={<Gallery />} />
 <Route path="/Some_moments" element={<Gallery />} />
+<Route path="/StudentLens" element={<StudentLens />} />
           <Route path="/Consultant" element={<Page25 />} />
           <Route path="/Page26" element={<Page26 />} />
           <Route path="/Page27" element={<Page27 />} />

@@ -185,6 +185,7 @@ const Header = () => {
                   <li><NavLink to="/Some_moments" className="dropdown-item">Some Moments</NavLink></li>
                   <li><NavLink to="/Library" className="dropdown-item">Library</NavLink></li>
                   <li><NavLink to="/Media_Center" className="dropdown-item">Media Center</NavLink></li>
+                  <li><NavLink to="/StudentLens" className="dropdown-item">StudentLens</NavLink></li>
                 </ul>
               </li>
               <li className="nav-item"><NavLink to="/PhD" className="nav-link">Research</NavLink></li>

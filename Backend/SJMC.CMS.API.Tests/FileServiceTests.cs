@@ -5,7 +5,7 @@ using Xunit;
 
 namespace SJMC.CMS.API.Tests;
 
-public class FileServiceTests
+public class FileServiceTests : IDisposable
 {
     private readonly string _webRoot;
     private readonly FileService _sut;
@@ -58,8 +58,6 @@ public class FileServiceTests
             "%PDF-1.4"
         };
         var body = new List<string>();
-        var offsets = new List<long>();
-        long pos = objects[0].Length + Environment.NewLine.Length + 1; // rough
 
         body.Add("1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj");
         body.Add("2 0 obj<</Type/Pages/Kids[");
@@ -92,10 +90,12 @@ public class FileServiceTests
 
         var full = Path.Combine(_webRoot, "uploads", "gallery", result.StoredFileName);
         Assert.True(File.Exists(full));
-        // Verify the saved file is a real WebP (RIFF....WEBP)
+
+        // Verify the saved file is a real WebP (RIFF....WEBP).
         using var fs = File.OpenRead(full);
-        var head = new byte[16];
-        await fs.ReadAsync(head, 0, head.Length);
+        var head = new byte[12];
+        await fs.ReadExactlyAsync(head);
+
         var riff = System.Text.Encoding.ASCII.GetString(head, 0, 4);
         var webp = System.Text.Encoding.ASCII.GetString(head, 8, 4);
         Assert.Equal("RIFF", riff);
@@ -150,10 +150,11 @@ public class FileServiceTests
     }
 
     [Fact]
-    public void SaveFileAsync_RejectsDisallowedExtension()
+    public async Task SaveFileAsync_RejectsDisallowedExtension()
     {
         var file = FormFileFactory.Create(Array.Empty<byte>(), "malware.exe", "application/octet-stream");
-        Assert.ThrowsAsync<ArgumentException>("SaveFileAsync", () => _sut.SaveFileAsync(file, "media", "x"));
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => _sut.SaveFileAsync(file, "media", "x"));
     }
 
     [Fact]
@@ -164,15 +165,17 @@ public class FileServiceTests
         new Random().NextBytes(bytes);
         var file = FormFileFactory.Create(bytes, "big.jpg", "image/jpeg");
 
-        await Assert.ThrowsAsync<ArgumentException>("SaveFileAsync", () => _sut.SaveFileAsync(file, "gallery", "big"));
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => _sut.SaveFileAsync(file, "gallery", "big"));
     }
 
     [Fact]
-    public void SaveFileAsync_RejectsInvalidPdfByMagicNumber()
+    public async Task SaveFileAsync_RejectsInvalidPdfByMagicNumber()
     {
         var bytes = System.Text.Encoding.ASCII.GetBytes("NOT A PDF CONTENT");
         var file = FormFileFactory.Create(bytes, "doc.pdf", "application/pdf");
-        Assert.ThrowsAsync<ArgumentException>("SaveFileAsync", () => _sut.SaveFileAsync(file, "downloads", "doc"));
+        await Assert.ThrowsAsync<ArgumentException>(
+            () => _sut.SaveFileAsync(file, "downloads", "doc"));
     }
 
     [Fact]
@@ -184,27 +187,10 @@ public class FileServiceTests
         var result = await _sut.SaveFileAsync(file, "downloads", "Multipage");
 
         Assert.True(result.OriginalSizeBytes > 0);
-        Assert.True(result.SavedSizeBytes > 0, $"Saved={result.SavedSizeBytes}, Original={result.OriginalSizeBytes}, Path={result.Path}");
+        Assert.True(result.SavedSizeBytes > 0,
+            $"Saved={result.SavedSizeBytes}, Original={result.OriginalSizeBytes}, Path={result.Path}");
+
         var full = Path.Combine(_webRoot, "uploads", "downloads", result.StoredFileName);
-        Console.WriteLine($"WebRoot: {_webRoot}");
-Console.WriteLine($"Result Path: {result.Path}");
-Console.WriteLine($"Stored File Name: {result.StoredFileName}");
-Console.WriteLine($"Expected Full Path: {full}");
-Console.WriteLine($"File Exists: {File.Exists(full)}");
-
-var uploadRoot = Path.Combine(_webRoot, "uploads");
-
-if (Directory.Exists(uploadRoot))
-{
-    foreach (var path in Directory.GetFiles(uploadRoot, "*", SearchOption.AllDirectories))
-    {
-        Console.WriteLine($"Actual Saved File: {path}");
-    }
-}
-else
-{
-    Console.WriteLine("Uploads directory does not exist.");
-}
         Assert.True(File.Exists(full));
         var saved = await File.ReadAllBytesAsync(full);
         Assert.Equal(bytes, saved);
@@ -224,6 +210,8 @@ else
     public void Dispose()
     {
         if (Directory.Exists(_webRoot))
-            Directory.Delete(_webRoot, true);
+        {
+            Directory.Delete(_webRoot, recursive: true);
+        }
     }
 }

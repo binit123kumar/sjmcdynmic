@@ -1,15 +1,25 @@
+
+/* ==========================================
+   SJMC STUDENT LENS
+   Purple / Orange Theme
+========================================== */
+
 .student-lens-section {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto 40px;
+  padding: 30px 0;
   text-align: center;
-  padding: 50px 20px;
   background-color: #fff;
+  box-sizing: border-box;
 }
 
+/* Section Heading */
 .student-lens-section h2 {
   font-size: 2.2rem;
   margin-bottom: 10px;
   color: var(--sjmc-purple, #4a1f7a);
   font-weight: 800;
-  text-shadow: none;
 }
 
 .student-lens-section h2::after {
@@ -22,85 +32,177 @@
   margin: 10px auto 0;
 }
 
+/* Subtitle */
 .student-lens-section .subtitle {
   font-size: 1rem;
   color: var(--sjmc-muted, #5c6280);
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
 
-.photo-card {
+/* Photo Container */
+.student-lens-section .photo-scroll-container {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Responsive Photo Grid */
+.student-lens-section .photo-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  width: 100%;
+  align-content: start;
+}
+
+/* Photo Card */
+.student-lens-section .photo-card {
+  width: 100%;
+  min-width: 0;
   background: #fff;
   box-shadow: var(--sjmc-card-shadow, 0 4px 18px rgba(51, 18, 90, 0.1));
   border-radius: var(--sjmc-radius, 14px);
   overflow: hidden;
-  width: 300px; /* increase width */
   border-bottom: 3px solid var(--sjmc-orange, #f28c28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.photo-card img.photo-image {
+.student-lens-section .photo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 28px rgba(51, 18, 90, 0.16);
+}
+
+/* Photo Image */
+.student-lens-section .photo-card a {
+  display: block;
+  overflow: hidden;
+}
+
+.student-lens-section .photo-card img.photo-image {
+  display: block;
   width: 100%;
-  height: 280px; /* increase height */
+  height: 280px;
   object-fit: cover;
-  transition: transform 0.3s;
+  transition: transform 0.3s ease;
 }
 
-.photo-card img.photo-image:hover {
+.student-lens-section .photo-card img.photo-image:hover {
   transform: scale(1.05);
 }
 
-.photo-info {
+/* Student Information */
+.student-lens-section .photo-info {
   padding: 12px;
   background-color: var(--sjmc-bg, #faf9fc);
   text-align: left;
 }
 
-.photo-info strong {
+.student-lens-section .photo-info strong {
   display: block;
   margin-bottom: 4px;
   color: var(--sjmc-purple, #4a1f7a);
+  font-weight: 700;
 }
 
-.photo-info span {
+.student-lens-section .photo-info span {
+  display: block;
   font-size: 0.9rem;
   color: var(--sjmc-muted, #5c6280);
 }
 
-.view-gallery {
+/* View All Button */
+.student-lens-section .view-gallery {
   margin-top: 30px;
+  text-align: center;
 }
 
-.gallery-button {
+.student-lens-section .gallery-button {
+  display: inline-block;
   background-color: var(--sjmc-orange, #f28c28);
   color: #fff;
-  padding: 12px 25px;
-  border-radius: 4px;
+  padding: 11px 28px;
+  border-radius: 999px;
   text-decoration: none;
-  font-weight: bold;
-  transition: 0.3s;
+  font-weight: 700;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-/* ============================
-   Student Lens Layout Fix
-   ============================ */
-
-/* Scroll container */
-.photo-scroll-container {
-  width: calc(4 * 300px + 3 * 25px); /* exactly 4 cards */
-  height: 720px; /* exactly 2 rows (300 image + info + gap) */
-  overflow-y: auto;
-  overflow-x: hidden;
+.student-lens-section .gallery-button:hover {
+  background-color: var(--sjmc-purple, #4a1f7a);
+  color: #fff;
+  transform: translateY(-2px);
 }
 
-/* Force 4 cards per row */
-.photo-grid-4 {
-  display: grid !important;
-  grid-template-columns: repeat(4, 300px);
-  gap: 25px;
-  align-content: start; /* IMPORTANT: prevents stretch */
-  justify-content: center;
+/* Tablet */
+@media (max-width: 991px) {
+  .student-lens-section .photo-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .student-lens-section .photo-card img.photo-image {
+    height: 260px;
+  }
 }
 
+/* Mobile */
+@media (max-width: 575px) {
+  .student-lens-section {
+    padding: 20px 10px;
+  }
 
-.gallery-button:hover {
-  background-color: #a00000;
+  .student-lens-section h2 {
+    font-size: 1.8rem;
+  }
+
+  .student-lens-section .photo-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .student-lens-section .photo-card img.photo-image {
+    height: 190px;
+  }
+
+  .student-lens-section .photo-info {
+    padding: 9px;
+  }
+
+  .student-lens-section .photo-info strong {
+    font-size: 0.85rem;
+  }
+
+  .student-lens-section .photo-info span {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .student-lens-section .photo-grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .student-lens-section .photo-card img.photo-image {
+    height: 250px;
+  }
+}
+/* Back Button - Left Alignment */
+.student-lens-section .student-back-button {
+  display: block;
+  margin: 0 0 20px 0;
+  padding: 9px 22px;
+  background: #4a1f7a;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.student-lens-section .student-back-button:hover {
+  background: #f28c28;
+  color: #fff;
 }

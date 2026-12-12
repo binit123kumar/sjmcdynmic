@@ -29,6 +29,16 @@ namespace SJMC.CMS.API.Data
         public DbSet<SiteStat> SiteStats => Set<SiteStat>();
         public DbSet<AdmissionApplication> AdmissionApplications => Set<AdmissionApplication>();
 
+        // Chatbot AI tables
+        public DbSet<Document> Documents => Set<Document>();
+        public DbSet<DocumentPage> DocumentPages => Set<DocumentPage>();
+        public DbSet<DocumentChunk> DocumentChunks => Set<DocumentChunk>();
+        public DbSet<DocumentVerification> DocumentVerifications => Set<DocumentVerification>();
+        public DbSet<ChatHistory> ChatHistories => Set<ChatHistory>();
+        public DbSet<TokenUsage> TokenUsages => Set<TokenUsage>();
+        public DbSet<ChatbotAnalytics> ChatbotAnalytics => Set<ChatbotAnalytics>();
+        public DbSet<CacheVersion> CacheVersions => Set<CacheVersion>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -188,6 +198,77 @@ namespace SJMC.CMS.API.Data
             // Unique username
             modelBuilder.Entity<AdminUser>().HasIndex(u => u.Username).IsUnique();
             modelBuilder.Entity<ContentPage>().HasIndex(x => x.Slug).IsUnique();
+
+            // ========== CHATBOT AI ENTITY CONFIGURATIONS ==========
+
+            // Document - DocumentPage relationship
+            modelBuilder.Entity<Document>()
+                .HasMany(d => d.Pages)
+                .WithOne(p => p.Document)
+                .HasForeignKey(p => p.DocumentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Document - DocumentChunk relationship
+            modelBuilder.Entity<Document>()
+                .HasMany(d => d.Chunks)
+                .WithOne(c => c.Document)
+                .HasForeignKey(c => c.DocumentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Document - DocumentVerification relationship
+            modelBuilder.Entity<Document>()
+                .HasMany(d => d.Verifications)
+                .WithOne(v => v.Document)
+                .HasForeignKey(v => v.DocumentId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Document self-reference for superseded documents
+            modelBuilder.Entity<Document>()
+                .HasOne(d => d.SupersededBy)
+                .WithMany()
+                .HasForeignKey(d => d.SupersededById)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Indexes for performance
+            modelBuilder.Entity<Document>()
+                .HasIndex(d => d.ContentHash);
+
+            modelBuilder.Entity<Document>()
+                .HasIndex(d => d.VerificationStatus);
+
+            modelBuilder.Entity<Document>()
+                .HasIndex(d => d.IsApproved);
+
+            modelBuilder.Entity<DocumentPage>()
+                .HasIndex(p => new { p.DocumentId, p.PageNumber });
+
+            modelBuilder.Entity<DocumentChunk>()
+                .HasIndex(c => new { c.DocumentId, c.PageNumber });
+
+            modelBuilder.Entity<DocumentVerification>()
+                .HasIndex(v => new { v.DocumentId, v.VerifiedAt });
+
+            modelBuilder.Entity<ChatHistory>()
+                .HasIndex(h => h.SessionId);
+
+            modelBuilder.Entity<ChatHistory>()
+                .HasIndex(h => h.CreatedAt);
+
+            modelBuilder.Entity<TokenUsage>()
+                .HasIndex(t => t.UsageDate);
+
+            modelBuilder.Entity<ChatbotAnalytics>()
+                .HasIndex(a => a.AnalyticsDate)
+                .IsUnique();
+
+            modelBuilder.Entity<CacheVersion>()
+                .HasIndex(v => new { v.EntityType, v.EntityId })
+                .IsUnique();
+
+            // Configure decimal precision for TokenUsage.EstimatedCost
+            modelBuilder.Entity<TokenUsage>()
+                .Property(t => t.EstimatedCost)
+                .HasPrecision(18, 6);
         }
     }
 }

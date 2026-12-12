@@ -457,7 +457,7 @@ const MainContent = () => {
             {/* ================= STUDENT LENS ================= */}
             <section className="sjmc-section">
                 <div className="container">
-                    <StudentLens />
+                    <StudentLens limit={4} />
                 </div>
             </section>
 
