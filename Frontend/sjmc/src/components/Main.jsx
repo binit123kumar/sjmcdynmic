@@ -7,7 +7,6 @@ import aboutImg from '../asset/about.webp';
 import heroCampus from '../asset/home_slider_1.webp';
 import heroMedia from '../asset/home_slider_2.webp';
 import Home from '../components/HomeButton';
-import Clubs from '../components/ClubsButton';
 import Track from '../components/traffic';
 import StudentLens from '../components/StudentLens';
 import ImageSlider from './Slider';
@@ -463,7 +462,7 @@ const MainContent = () => {
 
             <Footer />
             <Home />
-            <Clubs />
+        
         </>
     );
 };
