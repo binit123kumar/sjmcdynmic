@@ -1,42 +1,118 @@
+
 import { useEffect, useState } from 'react';
 import { Slide } from 'react-slideshow-image';
 import 'react-slideshow-image/dist/styles.css';
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+
+const learningFeatures = [
+    { icon: 'fa-video-camera', label: 'Filmmaking' },
+    { icon: 'fa-microphone', label: 'Broadcasting' },
+    { icon: 'fa-pencil-square-o', label: 'Editing' },
+    { icon: 'fa-wifi', label: 'Digital Media' }
+];
 
 function ImageSlider() {
-  const [slides, setSlides] = useState([]);
-  const [state, setState] = useState('loading');
+    const [slides, setSlides] = useState([]);
+    const [state, setState] = useState('loading');
 
-  useEffect(() => {
-    fetch(buildApiUrl('/api/slider?activeOnly=true'))
-      .then((response) => {
-        if (!response.ok) throw new Error('Unable to load slider.');
-        return response.json();
-      })
-      .then((response) => { setSlides(response.data || []); setState('ready'); })
-      .catch(() => setState('error'));
-  }, []);
+    useEffect(() => {
+        const controller = new AbortController();
 
-  if (state === 'loading') return <div className="container text-center py-5">Loading slider...</div>;
-  if (state === 'error') return <div className="container text-center py-5">Slider is temporarily unavailable.</div>;
-  if (!slides.length) return <div className="container text-center py-5">No slider items available.</div>;
+        fetch(buildApiUrl('/api/slider?activeOnly=true'), {
+            signal: controller.signal
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Unable to load slider.');
+                }
+                return response.json();
+            })
+            .then(response => {
+                setSlides(response.data || []);
+                setState('ready');
+            })
+            .catch(error => {
+                if (error.name !== 'AbortError') {
+                    setState('error');
+                }
+            });
 
-  return (
-    <div className="container">
-      <div className="row">
-        <div className="col">
-          <Slide arrows={true} dots={true}>
-            {slides.map((slide) => (
-              <div key={slide.id} className="text-center">
-                <img src={`${API_BASE}${slide.imagePath}`} alt={slide.title || 'SJMC banner'} className="img-fluid sjmc-slider-img" />
-                {slide.title && <span className="slide-caption sjmc-slide-caption">{slide.title}</span>}
-              </div>
-            ))}
-          </Slide>
+        return () => controller.abort();
+    }, []);
+
+    if (state === 'loading') {
+        return <div className="text-center py-4">Loading slider...</div>;
+    }
+
+    if (state === 'error') {
+        return (
+            <div className="text-center py-4">
+                Hands-on Learning slider is temporarily unavailable.
+            </div>
+        );
+    }
+
+    if (!slides.length) {
+        return (
+            <div className="text-center py-4">
+                No active slider images available.
+            </div>
+        );
+    }
+
+    return (
+        <div className="sjmc-learning-slider">
+            <Slide
+                arrows={true}
+                dots={true}
+                duration={5000}
+                transitionDuration={500}
+                autoplay={true}
+                infinite={true}
+            >
+                {slides.map(slide => (
+                    <div key={slide.id} className="sjmc-learning-slide">
+                        <div className="row g-0 align-items-stretch">
+
+                            <div className="col-lg-7">
+                                <img
+                                    src={buildApiUrl(slide.imagePath)}
+                                    alt={slide.title || 'Hands-on media learning at SJMC'}
+                                    className="sjmc-learning-image"
+                                />
+                            </div>
+
+                            <div className="col-lg-5">
+                                <div className="sjmc-learning-panel">
+                                    <h2>
+                                        Hands-on Learning in
+                                        <br />
+                                        Media &amp; Communication
+                                    </h2>
+
+                                    <div className="sjmc-learning-underline"></div>
+
+                                    <div className="sjmc-learning-features">
+                                        {learningFeatures.map(feature => (
+                                            <div
+                                                className="sjmc-learning-feature"
+                                                key={feature.label}
+                                            >
+                                                <i className={`fa ${feature.icon}`}></i>
+                                                <span>{feature.label}</span>
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                ))}
+            </Slide>
         </div>
-      </div>
-    </div>
-  );
+    );
 }
 
 export default ImageSlider;

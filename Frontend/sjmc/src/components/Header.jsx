@@ -8,7 +8,6 @@ const Header = () => {
   const [settings, setSettings] = useState(null);
   const [language, setLanguage] = useState('EN');
   const [query, setQuery] = useState('');
-  const [showSocialConnect, setShowSocialConnect] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -240,18 +239,7 @@ const Header = () => {
                 <NavLink to="/Contact" className="nav-link">Contact</NavLink>
               </li>
 
-              {/* SJMC Club Forum — external community website */}
-              <li className="nav-item">
-                <a
-                  className="nav-link"
-                  href="https://sjmc-clubs.proboards.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  SJMC Club Forum
-                </a>
-              </li>
-
+              
               {/* Social Connect */}
               <li className="nav-item dropdown">
                 <button

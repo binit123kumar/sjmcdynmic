@@ -180,7 +180,6 @@
 }
 
 
-
 .sjmc-btn-purple:hover {
   background: var(--sjmc-purple-dark);
 }
@@ -824,7 +823,6 @@
 
 /* ---------- Footer ---------- */
 
-
 /* ---------- Compact Footer ---------- */
 
 .sjmc-footer {
@@ -1114,4 +1112,163 @@
   .sjmc-slider-img {
     height: 320px;
   }
+}
+
+/* =========================================
+   SJMC HANDS-ON LEARNING SLIDER
+   Desktop + Tablet + Mobile
+========================================= */
+
+.sjmc-learning-slider {
+    width: 100%;
+    margin: 20px auto 35px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: var(--sjmc-card-shadow);
+}
+
+.sjmc-learning-slider .sjmc-learning-slide {
+    width: 100%;
+    overflow: hidden;
+    background: var(--sjmc-purple-dark);
+}
+
+.sjmc-learning-slide > .row {
+    min-height: 370px;
+}
+
+.sjmc-learning-image {
+    display: block;
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+}
+
+.sjmc-learning-panel {
+    min-height: 370px;
+    height: 100%;
+    padding: 35px 28px;
+    background: var(--sjmc-purple-dark);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sjmc-learning-panel h2 {
+    color: #ffffff;
+    font-size: 27px;
+    line-height: 1.4;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.sjmc-learning-underline {
+    width: 65px;
+    height: 4px;
+    background: var(--sjmc-orange);
+    border-radius: 5px;
+    margin-bottom: 28px;
+}
+
+.sjmc-learning-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 15px;
+}
+
+.sjmc-learning-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sjmc-learning-feature i {
+    color: var(--sjmc-orange);
+    font-size: 23px;
+    width: 28px;
+    text-align: center;
+}
+
+.sjmc-learning-slider .react-slideshow-container {
+    position: relative;
+}
+
+.sjmc-learning-slider .default-nav {
+    background: var(--sjmc-orange);
+    color: #ffffff;
+    border-radius: 50%;
+}
+
+.sjmc-learning-slider .default-nav:hover {
+    background: var(--sjmc-purple-light);
+}
+
+.sjmc-learning-slider .indicators {
+    margin-top: 12px;
+}
+
+.sjmc-learning-slider .indicators li {
+    margin: 0 5px;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .sjmc-learning-slide > .row {
+        min-height: auto;
+    }
+
+    .sjmc-learning-image {
+        height: 300px;
+    }
+
+    .sjmc-learning-panel {
+        min-height: 270px;
+        padding: 30px;
+    }
+
+    .sjmc-learning-panel h2 {
+        font-size: 24px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .sjmc-learning-slider {
+        margin: 10px auto 25px;
+    }
+
+    .sjmc-learning-image {
+        height: 220px;
+    }
+
+    .sjmc-learning-panel {
+        min-height: 245px;
+        padding: 25px 20px;
+    }
+
+    .sjmc-learning-panel h2 {
+        font-size: 21px;
+    }
+
+    .sjmc-learning-underline {
+        margin-bottom: 20px;
+    }
+
+    .sjmc-learning-features {
+        gap: 18px 10px;
+    }
+
+    .sjmc-learning-feature {
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .sjmc-learning-feature i {
+        font-size: 19px;
+        width: 23px;
+    }
 }
