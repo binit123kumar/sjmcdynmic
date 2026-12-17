@@ -13,7 +13,6 @@ import Home from '../components/HomeButton';
 import Track from '../components/traffic';
 import StudentLens from '../components/StudentLens';
 import ImageSlider from './Slider';
-import VerticalButtons from './ClubsButton';
 
 import { API_BASE } from '../utils/api';
 
@@ -156,116 +155,110 @@ const MainContent = () => {
             <Header />
             <Track />
 
-            {/* HERO BANNER */}
-            <section className="sjmc-hero">
-                <div className="container">
-                    <div className="row align-items-center gy-4">
+            
+{/* HERO BANNER — REFERENCE DESIGN */}
+<section className="sjmc-hero sjmc-hero-reference">
+    <div className="container">
+        <div className="row align-items-stretch g-3">
 
-                        <div className="col-lg-7">
-                            <p className="sjmc-hero-eyebrow">
-                                ★ WELCOME TO
-                            </p>
+            <div className="col-lg-5">
+                <div className="sjmc-hero-copy">
+                    <p className="sjmc-hero-eyebrow">★ WELCOME TO</p>
+                    <h1>SJMC</h1>
 
-                            <h1>SJMC</h1>
+                    <p className="sjmc-hero-sub">
+                        School of Journalism and Mass Communication
+                    </p>
 
-                            <p className="sjmc-hero-sub">
-                                School of Journalism and Mass Communication
-                            </p>
+                    <p className="sjmc-hero-aku">
+                        Aryabhatta Knowledge University, Patna
+                    </p>
 
-                            <p className="sjmc-hero-aku">
-                                Aryabhatta Knowledge University, Patna
-                            </p>
-
-                            <div className="sjmc-hero-tags my-4">
-                                {displayPillars.map((pillar, index) => (
-                                    <React.Fragment key={index}>
-                                        <span>{pillar}</span>
-                                        {index < displayPillars.length - 1 && (
-                                            <span className="sjmc-tag-divider">|</span>
-                                        )}
-                                    </React.Fragment>
-                                ))}
-                            </div>
-
-                            <div className="d-flex gap-3 flex-wrap">
-                                <Link to="/About" className="sjmc-btn-orange">
-                                    Explore SJMC
-                                </Link>
-
-                                <a
-                                    href="https://adms.akubihar.ac.in/"
-                                    target="_blank"
-                                    rel="noreferrer"
-                                    className="sjmc-btn-purple"
-                                >
-                                    Admissions
-                                </a>
-                            </div>
-                        </div>
-
-                        <div className="col-lg-5 sjmc-hero-media">
-                            <img
-                                src={
-                                    heroContent?.campusImagePath
-                                        ? `${API_BASE}${heroContent.campusImagePath}`
-                                        : heroCampus
-                                }
-                                alt="SJMC campus"
-                            />
-
-                            <img
-                                src={
-                                    heroContent?.mediaStudioImagePath
-                                        ? `${API_BASE}${heroContent.mediaStudioImagePath}`
-                                        : heroMedia
-                                }
-                                alt="Media production at SJMC"
-                                className="sjmc-hero-img-secondary"
-                            />
-
-                            <div className="sjmc-hero-badge">
-                                <i className="fa fa-video-camera"></i>
-                                <span>Media Production at SJMC</span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            {/* HORIZONTAL QUICK ACCESS */}
-            <section className="sjmc-section">
-                <div className="container">
-                    <div className="sjmc-quick-scroll row g-3">
-                        {quickLinks.slice(0, 7).map(item => (
-                            <div
-                                className="col-6 col-md-3 col-lg"
-                                key={item.id}
-                            >
-                                <Link
-                                    to={item.linkUrl}
-                                    className="sjmc-quick-card"
-                                >
-                                    <div className="sjmc-quick-icon">
-                                        <i className={`fa ${item.icon}`}></i>
-                                    </div>
-
-                                    <h5>{item.title}</h5>
-                                    {item.description && (
-                                        <p>{item.description}</p>
-                                    )}
-                                </Link>
-                            </div>
+                    <div className="sjmc-hero-tags my-3">
+                        {displayPillars.map((pillar, index) => (
+                            <React.Fragment key={index}>
+                                <span>{pillar}</span>
+                                {index < displayPillars.length - 1 && (
+                                    <span className="sjmc-tag-divider">|</span>
+                                )}
+                            </React.Fragment>
                         ))}
+                    </div>
 
-                        {quickLinks.length === 0 && (
-                            <div className="col-12 text-center">
-                                Quick links are currently unavailable.
-                            </div>
-                        )}
+                    <div className="d-flex gap-2 flex-wrap">
+                        <Link to="/About" className="sjmc-btn-orange">
+                            Explore SJMC →
+                        </Link>
+
+                        <a
+                            href="https://adms.akubihar.ac.in/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="sjmc-btn-purple"
+                        >
+                            Admissions
+                        </a>
                     </div>
                 </div>
-            </section>
+            </div>
+
+            <div className="col-lg-5">
+                <div className="sjmc-hero-campus">
+                    <img
+                        src={
+                            heroContent?.campusImagePath
+                                ? `${API_BASE}${heroContent.campusImagePath}`
+                                : heroCampus
+                        }
+                        alt="Aryabhatta Knowledge University SJMC campus"
+                    />
+                </div>
+            </div>
+
+            <div className="col-lg-2">
+                <Link
+                    to="/Studio"
+                    className="sjmc-hero-production"
+                    style={{
+                        backgroundImage: `url(${
+                            heroContent?.mediaStudioImagePath
+                                ? `${API_BASE}${heroContent.mediaStudioImagePath}`
+                                : heroMedia
+                        })`
+                    }}
+                >
+                    <div className="sjmc-production-overlay">
+                        <h3>Media Production at SJMC</h3>
+                        <span className="sjmc-production-play">
+                            <i className="fa fa-play"></i>
+                        </span>
+                    </div>
+                </Link>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+           
+{/* HORIZONTAL QUICK ACCESS — REFERENCE DESIGN */}
+<section className="sjmc-quick-section">
+    <div className="container">
+        <div className="sjmc-quick-strip">
+            {quickLinks.slice(0, 7).map(item => (
+                <Link
+                    to={item.linkUrl}
+                    className="sjmc-quick-link"
+                    key={item.id}
+                >
+                    <i className={`fa ${item.icon}`}></i>
+                    <span>★ {item.title}</span>
+                </Link>
+            ))}
+        </div>
+    </div>
+</section>
+
 
             {/* HANDS-ON LEARNING SLIDER */}
             <section className="pb-4">
@@ -627,8 +620,6 @@ const MainContent = () => {
 
             <Footer />
 
-            {/* FLOATING SOCIAL CONNECT + CLUB FORUM */}
-            <VerticalButtons />
 
             <Home />
         </>

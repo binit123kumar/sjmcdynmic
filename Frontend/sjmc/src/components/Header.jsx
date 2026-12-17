@@ -5,6 +5,7 @@ import './sjmc-theme.css';
 import akuLogo from '../asset/logo.webp';
 
 const Header = () => {
+  const [showSocialConnect, setShowSocialConnect] = useState(false);
   const [settings, setSettings] = useState(null);
   const [language, setLanguage] = useState('EN');
   const [query, setQuery] = useState('');
@@ -241,6 +242,45 @@ const Header = () => {
 
              
             </ul>
+
+<div className="sjmc-nav-actions">
+
+    <a
+        href="https://sjmc-clubs.proboards.com/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sjmc-nav-pill"
+    >
+        <i className="fa fa-star"></i>
+        SJMC Club Forum
+        <i className="fa fa-comments"></i>
+    </a>
+
+    <div className="sjmc-social-wrapper">
+        <button
+            type="button"
+            className="sjmc-nav-pill"
+            onClick={() => setShowSocialConnect(open => !open)}
+            aria-expanded={showSocialConnect}
+        >
+            <i className="fa fa-star"></i>
+            Social Connect
+            <i className="fa fa-share-alt"></i>
+        </button>
+
+        {showSocialConnect && (
+            <div className="sjmc-social-menu">
+                <a href="https://www.facebook.com/people/School-of-Journalism-and-Mass-Communication-Patna/100063903589436/" target="_blank" rel="noreferrer">Facebook</a>
+                <a href="https://x.com/PatnaSjmc" target="_blank" rel="noreferrer">X (Twitter)</a>
+                <a href="https://www.youtube.com/@AryabhattaKnowledgeUniversity" target="_blank" rel="noreferrer">AKU YouTube</a>
+                <a href="https://www.youtube.com/@schoolofjournalismmasscomm6140" target="_blank" rel="noreferrer">SJMC YouTube</a>
+                <a href="https://wa.me/919241027682" target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+        )}
+    </div>
+
+</div>
+
             <Link to="/admin/login" className="sjmc-btn-orange d-lg-none mt-2 mb-2">Student Login</Link>
           </div>
         </div>

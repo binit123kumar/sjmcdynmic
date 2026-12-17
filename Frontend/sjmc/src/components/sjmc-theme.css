@@ -1272,3 +1272,271 @@
         width: 23px;
     }
 }
+
+/* =========================================
+   SJMC HOMEPAGE — REFERENCE HERO DESIGN
+========================================= */
+
+.sjmc-hero-reference {
+    padding: 22px 0;
+    min-height: 220px;
+    background: linear-gradient(
+        115deg,
+        #4b0878,
+        #7200a0 58%,
+        #5420a4
+    );
+}
+
+.sjmc-hero-reference .container {
+    position: relative;
+    z-index: 2;
+}
+
+.sjmc-hero-copy {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+.sjmc-hero-reference h1 {
+    font-size: 3.5rem;
+    color: #fff;
+    margin: 0 0 5px;
+}
+
+.sjmc-hero-reference .sjmc-hero-eyebrow {
+    color: #ffd21c;
+    letter-spacing: 0;
+    font-size: 1rem;
+    margin-bottom: 4px;
+}
+
+.sjmc-hero-reference .sjmc-hero-sub {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 3px;
+}
+
+.sjmc-hero-reference .sjmc-hero-aku {
+    color: #fff;
+    font-size: 0.85rem;
+}
+
+.sjmc-hero-reference .sjmc-hero-campus,
+.sjmc-hero-reference .sjmc-hero-production {
+    height: 220px;
+    overflow: hidden;
+    display: block;
+    border-radius: 12px;
+}
+
+.sjmc-hero-reference .sjmc-hero-campus img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sjmc-hero-reference .sjmc-hero-production {
+    position: relative;
+    background-position: center;
+    background-size: cover;
+    text-decoration: none;
+    border-bottom: 4px solid var(--sjmc-orange);
+}
+
+.sjmc-production-overlay {
+    height: 100%;
+    width: 100%;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(
+        90deg,
+        rgba(40, 8, 65, 0.94),
+        rgba(40, 8, 65, 0.45)
+    );
+}
+
+.sjmc-production-overlay h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+.sjmc-production-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    margin-top: 8px;
+}
+
+/* =========================================
+   HORIZONTAL QUICK ACCESS
+========================================= */
+
+.sjmc-quick-section {
+    background: #fff;
+    padding: 14px 0 18px;
+}
+
+.sjmc-quick-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 58px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #e8dff0;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(51, 18, 90, 0.12);
+    overflow-x: auto;
+}
+
+.sjmc-quick-link {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--sjmc-text);
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 5px 8px;
+}
+
+.sjmc-quick-link i {
+    color: #79008f;
+    font-size: 1.25rem;
+}
+
+.sjmc-quick-link:hover {
+    color: var(--sjmc-orange-dark);
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+    .sjmc-hero-reference {
+        padding: 25px 0;
+    }
+
+    .sjmc-hero-reference .sjmc-hero-campus,
+    .sjmc-hero-reference .sjmc-hero-production {
+        height: 210px;
+    }
+
+    .sjmc-hero-reference .col-lg-2 {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .sjmc-hero-reference h1 {
+        font-size: 2.6rem;
+    }
+
+    .sjmc-hero-reference .sjmc-hero-campus {
+        height: 220px;
+    }
+
+    .sjmc-hero-reference .sjmc-hero-production {
+        height: 180px;
+    }
+
+    .sjmc-quick-strip {
+        justify-content: flex-start;
+    }
+
+    .sjmc-quick-link {
+        flex: 0 0 auto;
+    }
+}
+
+/* SJMC NAVBAR ACTION BUTTONS */
+
+.sjmc-navbar .container {
+    display: flex;
+    align-items: center;
+}
+
+.sjmc-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    padding-left: 12px;
+}
+
+.sjmc-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    white-space: nowrap;
+    background: #ff9814;
+    color: #fff !important;
+    border: none;
+    border-radius: 22px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+
+.sjmc-nav-pill:hover {
+    background: #ed7900;
+    color: #fff !important;
+}
+
+.sjmc-social-wrapper {
+    position: relative;
+}
+
+.sjmc-social-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1050;
+    min-width: 180px;
+    padding: 8px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.sjmc-social-menu a {
+    display: block;
+    padding: 9px 12px;
+    color: var(--sjmc-purple);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.sjmc-social-menu a:hover {
+    background: #f4effc;
+    color: var(--sjmc-orange-dark);
+}
+
+@media (max-width: 991px) {
+    .sjmc-nav-actions {
+        margin-left: 0;
+        padding: 12px 0;
+        flex-wrap: wrap;
+    }
+}
