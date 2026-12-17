@@ -239,27 +239,7 @@ const Header = () => {
                 <NavLink to="/Contact" className="nav-link">Contact</NavLink>
               </li>
 
-              
-              {/* Social Connect */}
-              <li className="nav-item dropdown">
-                <button
-                  className="nav-link dropdown-toggle"
-                  type="button"
-                  onClick={() => setShowSocialConnect((open) => !open)}
-                  aria-expanded={showSocialConnect}
-                >
-                  Social Connect
-                </button>
-                {showSocialConnect && (
-                  <ul className="dropdown-menu show">
-                    <li><a className="dropdown-item" href="https://www.facebook.com/people/School-of-Journalism-and-Mass-Communication-Patna/100063903589436/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                    <li><a className="dropdown-item" href="https://x.com/PatnaSjmc" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
-                    <li><a className="dropdown-item" href="https://www.youtube.com/@AryabhattaKnowledgeUniversity" target="_blank" rel="noopener noreferrer">AKU YouTube</a></li>
-                    <li><a className="dropdown-item" href="https://www.youtube.com/@schoolofjournalismmasscomm6140" target="_blank" rel="noopener noreferrer">SJMC YouTube</a></li>
-                    <li><a className="dropdown-item" href="https://wa.me/919241027682" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-                  </ul>
-                )}
-              </li>
+             
             </ul>
             <Link to="/admin/login" className="sjmc-btn-orange d-lg-none mt-2 mb-2">Student Login</Link>
           </div>
