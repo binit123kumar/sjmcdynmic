@@ -1,4 +1,5 @@
 import { fileUrl } from '../api/client';
+import DatabaseImage from '../../components/DatabaseImage';
 
 export default function ViewDrawer({ config, record, onClose }) {
   if (!record) return null;
@@ -13,7 +14,7 @@ export default function ViewDrawer({ config, record, onClose }) {
           <button className="modal-close" onClick={onClose}><i className="bi bi-x-lg" /></button>
         </div>
         <div className="modal-body">
-          {imagePath && <img src={fileUrl(imagePath)} alt="" style={{ width: '100%', borderRadius: 10, marginBottom: 16, maxHeight: 260, objectFit: 'cover' }} />}
+          {imagePath && <DatabaseImage imagePath={imagePath} alt="" style={{ width: '100%', borderRadius: 10, marginBottom: 16, maxHeight: 260, objectFit: 'cover' }} />}
           {filePath && (
             <a href={fileUrl(filePath)} target="_blank" rel="noreferrer" className="btn btn-light" style={{ marginBottom: 16 }}>
               <i className="bi bi-file-earmark-arrow-down" /> Open attached file

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Home from '../components/HomeButton';
 import { API_BASE } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const formatEventDate = (value) => {
   if (!value) return '';
@@ -135,8 +136,8 @@ function Gallery() {
                       boxShadow: '0 5px 20px rgba(0,0,0,0.12)',
                     }}
                   >
-                    <img
-                      src={`${API_BASE}${album.coverImagePath}`}
+                    <DatabaseImage
+                      imagePath={album.coverImagePath}
                       alt={album.title}
                       style={{
                         width: '100%',
@@ -205,8 +206,8 @@ function Gallery() {
             <div className="row g-3">
               {photos.map((item, index) => (
                 <div className="col-6 col-md-4 col-lg-3" key={item.id}>
-                  <img
-                    src={`${API_BASE}${item.imagePath}`}
+                  <DatabaseImage
+                    imagePath={item.imagePath}
                     alt={item.altText || selectedAlbum.title}
                     onClick={() => setSelectedImageIndex(index)}
                     style={{
@@ -290,8 +291,8 @@ function Gallery() {
             ❮
           </button>
 
-          <img
-            src={`${API_BASE}${photos[selectedImageIndex].imagePath}`}
+          <DatabaseImage
+            imagePath={photos[selectedImageIndex].imagePath}
             alt={photos[selectedImageIndex].altText || selectedAlbum.title}
             onClick={(e) => e.stopPropagation()}
             style={{

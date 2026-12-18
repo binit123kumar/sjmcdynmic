@@ -5,14 +5,11 @@ import Header from './Header';
 import Footer from './Footer';
 import './sjmc-theme.css';
 
-import aboutImg from '../asset/about.webp';
-import heroCampus from '../asset/home_slider_1.webp';
-import heroMedia from '../asset/home_slider_2.webp';
-
 import Home from '../components/HomeButton';
 import Track from '../components/traffic';
 import StudentLens from '../components/StudentLens';
 import ImageSlider from './Slider';
+import DatabaseImage from './DatabaseImage';
 
 import { API_BASE } from '../utils/api';
 
@@ -204,12 +201,8 @@ const MainContent = () => {
 
             <div className="col-lg-5">
                 <div className="sjmc-hero-campus">
-                    <img
-                        src={
-                            heroContent?.campusImagePath
-                                ? `${API_BASE}${heroContent.campusImagePath}`
-                                : heroCampus
-                        }
+                    <DatabaseImage
+                        imagePath={heroContent?.campusImagePath}
                         alt="Aryabhatta Knowledge University SJMC campus"
                     />
                 </div>
@@ -219,14 +212,13 @@ const MainContent = () => {
                 <Link
                     to="/Studio"
                     className="sjmc-hero-production"
-                    style={{
-                        backgroundImage: `url(${
-                            heroContent?.mediaStudioImagePath
-                                ? `${API_BASE}${heroContent.mediaStudioImagePath}`
-                                : heroMedia
-                        })`
-                    }}
                 >
+                    <DatabaseImage
+                        imagePath={heroContent?.mediaStudioImagePath}
+                        alt=""
+                        aria-hidden="true"
+                        className="sjmc-hero-production-image"
+                    />
                     <div className="sjmc-production-overlay">
                         <h3>Media Production at SJMC</h3>
                         <span className="sjmc-production-play">
@@ -315,11 +307,13 @@ const MainContent = () => {
                                 </div>
 
                                 <div className="col-md-6 text-center">
-                                    <img
-                                        src={aboutImg}
-                                        alt="SJMC activities"
-                                        className="sjmc-about-img"
-                                    />
+                                    <div className="sjmc-about-img-frame">
+                                        <DatabaseImage
+                                            imagePath={aboutItems[0]?.imagePath}
+                                            alt="SJMC activities"
+                                            className="sjmc-about-img"
+                                        />
+                                    </div>
                                 </div>
 
                             </div>
@@ -418,13 +412,11 @@ const MainContent = () => {
                             >
                                 <div className="sjmc-programme-card sjmc-programme-hover">
 
-                                    {course.imagePath && (
-                                        <img
-                                            src={`${API_BASE}${course.imagePath}`}
-                                            alt={course.name}
-                                            className="sjmc-programme-img"
-                                        />
-                                    )}
+                                    <DatabaseImage
+                                        imagePath={course.imagePath}
+                                        alt={course.name}
+                                        className="sjmc-programme-img"
+                                    />
 
                                     <h5>{course.name}</h5>
 
@@ -592,8 +584,8 @@ const MainContent = () => {
                                             to="/Some_moments"
                                             className="sjmc-gallery-item"
                                         >
-                                            <img
-                                                src={`${API_BASE}${item.coverImagePath}`}
+                                            <DatabaseImage
+                                                imagePath={item.coverImagePath}
                                                 alt={item.title || 'SJMC Gallery'}
                                                 loading="lazy"
                                             />

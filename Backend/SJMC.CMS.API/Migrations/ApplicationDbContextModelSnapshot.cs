@@ -482,6 +482,18 @@ namespace SJMC.CMS.API.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("Syllabus2023FilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Syllabus2025FilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Syllabus2026FilePath")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SyllabusStructureJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 

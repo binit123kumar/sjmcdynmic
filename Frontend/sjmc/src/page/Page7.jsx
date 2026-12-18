@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Home from '../components/HomeButton';
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const API_URL = buildApiUrl('/api/about');
 
@@ -46,14 +47,14 @@ function Page7() {
                     {item.title}
                   </h2>
                   <br />
-                  {item.imagePath && (
-                    <img
-                      src={`${API_BASE}${item.imagePath}`}
+                  <div style={{ minHeight: '20px', marginBottom: '20px' }}>
+                    <DatabaseImage
+                      imagePath={item.imagePath}
                       alt={item.title}
                       className="img-fluid rounded"
-                      style={{ maxHeight: '350px', objectFit: 'contain', marginBottom: '20px' }}
+                      style={{ maxHeight: '350px', objectFit: 'contain' }}
                     />
-                  )}
+                  </div>
                   <div className="text-justify" style={{ fontSize: '18px' }} dangerouslySetInnerHTML={{ __html: item.description }} />
                 </div>
               ))}

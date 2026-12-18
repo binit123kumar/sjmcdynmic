@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Home from '../components/HomeButton';
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const API_URL = buildApiUrl('/api/faculty?activeOnly=true');
 
@@ -48,14 +49,14 @@ function Page5() {
               style={{ backgroundColor: '#f0f0f0', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.4)' }}
               className="col-md-9 p-4 mx-auto text-center"
             >
-              {item.photoPath && (
-                <img
+              <div style={{ minHeight: '250px' }}>
+                <DatabaseImage
                   style={{ width: '200px', height: '250px', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.4)', objectFit: 'cover' }}
-                  src={`${API_BASE}${item.photoPath}`}
+                  imagePath={item.photoPath}
                   alt={item.name}
                   className="img-fluid"
                 />
-              )}
+              </div>
 
               <h2
                 style={{ position: 'relative', top: '-5px', transform: 'translateY(50%)' }}

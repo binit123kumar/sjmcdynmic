@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const API_URL = buildApiUrl('/api/faculty');
 
@@ -44,9 +45,9 @@ function Page25() {
           <div key={item.id}>
             <div className="row align-items-center mb-5">
               <div className="col-md-4 text-center">
-                {item.photoPath && (
-                  <img
-                    src={`${API_BASE}${item.photoPath}`}
+                <div style={{ minHeight: '220px' }}>
+                  <DatabaseImage
+                    imagePath={item.photoPath}
                     alt={item.name}
                     style={{
                       width: '180px',
@@ -56,7 +57,7 @@ function Page25() {
                       boxShadow: '0 4px 8px rgba(0,0,0,0.3)',
                     }}
                   />
-                )}
+                </div>
               </div>
               <div className="col-md-8 text-start">
                 <h4 style={{ fontWeight: 'bold' }}>{item.name}</h4>

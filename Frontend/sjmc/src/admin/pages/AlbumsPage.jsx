@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import client from '../api/client';
-
-const FILE_BASE = (client.defaults.baseURL || '').replace(/\/api\/?$/, '');
-const imgUrl = (p) => (!p ? '' : /^https?:/i.test(p) ? p : `${FILE_BASE}${p.startsWith('/') ? '' : '/'}${p}`);
+import DatabaseImage from '../../components/DatabaseImage';
 
 const emptyForm = {
   title: '',
@@ -230,7 +228,7 @@ export default function AlbumsPage() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                     {existing.map((p) => (
                       <div key={p.id} style={{ width: 120, textAlign: 'center' }}>
-                        <img src={imgUrl(p.imagePath)} alt=""
+                        <DatabaseImage imagePath={p.imagePath} alt=""
                           style={{ width: 120, height: 85, objectFit: 'cover', borderRadius: 8,
                             border: p.id === coverPhotoId ? '3px solid #e8590c' : '1px solid #ddd' }} />
                         <div>
@@ -262,9 +260,11 @@ export default function AlbumsPage() {
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                     {files.map((f, i) => (
                       <label key={`${f.name}-${i}`} style={{ width: 110, textAlign: 'center', cursor: 'pointer' }}>
-                        <img src={URL.createObjectURL(f)} alt=""
-                          style={{ width: 110, height: 80, objectFit: 'cover', borderRadius: 8,
-                            border: i === coverIndex ? '3px solid #e8590c' : '1px solid #ddd' }} />
+                        <span
+                          aria-hidden="true"
+                          style={{ display: 'block', width: 110, height: 80, borderRadius: 8,
+                            border: i === coverIndex ? '3px solid #e8590c' : '1px solid #ddd' }}
+                        />
                         <input type="radio" name="cover" checked={i === coverIndex}
                           onChange={() => setCoverIndex(i)} /> Cover
                       </label>
@@ -304,7 +304,7 @@ export default function AlbumsPage() {
             <tbody>
               {albums.map((a) => (
                 <tr key={a.id}>
-                  <td><img src={imgUrl(a.coverImagePath)} alt=""
+                  <td><DatabaseImage imagePath={a.coverImagePath} alt=""
                     style={{ width: 80, height: 56, objectFit: 'cover', borderRadius: 6 }} /></td>
                   <td>{a.title}</td>
                   <td>{formatEventDate(a.eventDate)}</td>

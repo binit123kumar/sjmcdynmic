@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Slide } from 'react-slideshow-image';
 import 'react-slideshow-image/dist/styles.css';
 import { buildApiUrl } from '../utils/api';
+import DatabaseImage from './DatabaseImage';
 
 const learningFeatures = [
     { icon: 'fa-video-camera', label: 'Filmmaking' },
@@ -75,8 +76,8 @@ function ImageSlider() {
                         <div className="row g-0 align-items-stretch">
 
                             <div className="col-lg-7">
-                                <img
-                                    src={buildApiUrl(slide.imagePath)}
+                                <DatabaseImage
+                                    imagePath={slide.imagePath}
                                     alt={slide.title || 'Hands-on media learning at SJMC'}
                                     className="sjmc-learning-image"
                                 />

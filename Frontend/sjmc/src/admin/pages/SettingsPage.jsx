@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import client, { fileUrl } from '../api/client';
+import client from '../api/client';
+import DatabaseImage from '../../components/DatabaseImage';
 
 const emptyForm = {
   siteName: '', address: '', phone: '', email: '',
@@ -95,7 +96,7 @@ export default function SettingsPage() {
             <div className="form-grid">
               <div className="form-group full">
                 <label>Logo</label>
-                {logoPath && <img src={fileUrl(logoPath)} alt="" className="img-preview" />}
+                {logoPath && <DatabaseImage imagePath={logoPath} alt="" className="img-preview" />}
                 <input type="file" onChange={(e) => setLogoFile(e.target.files[0])} />
               </div>
 

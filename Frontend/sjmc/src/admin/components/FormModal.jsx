@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { fileUrl } from '../api/client';
+import { useState } from 'react';
+import DatabaseImage from '../../components/DatabaseImage';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 
@@ -149,17 +149,6 @@ export default function FormModal({ config, record, onClose, onSubmit, saving })
 
 function FieldInput({ field, value, onChange, onFile, selectedFile, currentImagePath }) {
   const wrapClass = `form-group${field.full ? ' full' : ''}`;
-  const [previewUrl, setPreviewUrl] = useState(null);
-
-  useEffect(() => {
-    if (!selectedFile || !selectedFile.type.startsWith('image/')) {
-      setPreviewUrl(null);
-      return undefined;
-    }
-    const url = URL.createObjectURL(selectedFile);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [selectedFile]);
 
   if (field.readonly) {
     return (
@@ -198,10 +187,10 @@ function FieldInput({ field, value, onChange, onFile, selectedFile, currentImage
     return (
       <div className={wrapClass}>
         <label>{field.label}{field.requiredOnCreate && <span className="req"> *</span>}</label>
-        {field.image && (previewUrl || currentImagePath) && (
-          <img src={previewUrl || fileUrl(currentImagePath)} alt="Selected preview" className="img-preview" />
+        {field.image && currentImagePath && (
+          <DatabaseImage imagePath={currentImagePath} alt="" className="img-preview" />
         )}
-        {selectedFile && !previewUrl && <div className="hint">Selected file: {selectedFile.name}</div>}
+        {selectedFile && <div className="hint">Selected file: {selectedFile.name}</div>}
         <input type="file" accept={field.accept} onChange={(e) => onFile(e.target.files[0])} />
         {field.hint && <span className="hint">{field.hint}</span>}
       </div>

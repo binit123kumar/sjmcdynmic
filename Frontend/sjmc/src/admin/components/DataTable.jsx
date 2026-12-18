@@ -1,4 +1,5 @@
 import { fileUrl } from '../api/client';
+import DatabaseImage from '../../components/DatabaseImage';
 
 function formatDate(d) {
   if (!d) return '—';
@@ -13,7 +14,7 @@ function Cell({ col, record, config }) {
   switch (col.key) {
     case 'thumb': {
       const path = config.imageField ? record[config.imageField] : null;
-      return path ? <img src={fileUrl(path)} alt="" className="thumb-img" /> : <div className="thumb-img" />;
+      return path ? <DatabaseImage imagePath={path} alt="" className="thumb-img" /> : <div className="thumb-img" />;
     }
     case 'status':
       return (

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from "react-router-dom";
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
 import './sjmc-theme.css';
+import DatabaseImage from './DatabaseImage';
 
 const Footer = () => {
     const [settings, setSettings] = useState(null);
@@ -19,7 +20,7 @@ const Footer = () => {
                 <div className="row gy-4">
                     {/* Branding and contact */}
                     <div className="col-12 col-md-4">
-                        {settings?.logoPath && <img src={`${API_BASE}${settings.logoPath}`} alt={settings.siteName || 'University Logo'} style={{ height: '64px', width: 'auto', marginBottom: '12px' }} />}
+                        {settings?.logoPath && <DatabaseImage imagePath={settings.logoPath} alt={settings.siteName || 'University Logo'} style={{ height: '64px', width: 'auto', marginBottom: '12px' }} />}
                         <div className="sjmc-footer-brand">SJMC</div>
                         <div>School of Journalism and Mass Communication</div>
                         <div>Aryabhatta Knowledge University, Patna, Bihar</div>

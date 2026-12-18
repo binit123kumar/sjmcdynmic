@@ -32,3 +32,9 @@ backups/
 
 Thumbs.db
 .DS_Store
+Backend/SJMC.CMS.API/publish/
+Backend/SJMC.CMS.API/publish-api/
+Backend/SJMC.CMS.API/*.zip
+CourseBackup_*/
+
+Backend/SJMC.CMS.API/appsettings*.json

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Home from "../components/HomeButton";
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const API_URL = buildApiUrl('/api/about?activeOnly=true');
 
@@ -59,26 +60,21 @@ function About() {
       <div className="container my-5">
         {about.map((item) => (
           <div key={item.id} className="bg-white shadow rounded-4 p-4 mb-5">
-            {item.imagePath && (
-              <div
-                className="text-center mb-4"
-                style={{ background: "#f3f4f6", borderRadius: "1rem", padding: "12px" }}
-              >
-                <img
-                  src={`${API_BASE}${item.imagePath}`}
-                  alt={item.title}
-                  className="img-fluid rounded-4"
-                  style={{
-                    width: "100%",
-                    maxHeight: "450px",
-                    objectFit: "contain",
-                  }}
-                  onError={(e) => {
-                    e.target.style.display = "none";
-                  }}
-                />
-              </div>
-            )}
+            <div
+              className="text-center mb-4"
+              style={{ background: "#f3f4f6", borderRadius: "1rem", padding: "12px", minHeight: "24px" }}
+            >
+              <DatabaseImage
+                imagePath={item.imagePath}
+                alt={item.title}
+                className="img-fluid rounded-4"
+                style={{
+                  width: "100%",
+                  maxHeight: "450px",
+                  objectFit: "contain",
+                }}
+              />
+            </div>
 
             <h2
               className="text-center text-white rounded-3 py-3 mb-4"

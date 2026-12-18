@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Home from '../components/HomeButton';
-import Director from '../asset/founding_director.webp';
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const API_URL = buildApiUrl('/api/about');
 
@@ -38,35 +38,19 @@ function Page9() {
             {loading && <p>Loading...</p>}
 
             {!loading && items.length === 0 && (
-              <>
-                {/* Backend se abhi tak koi entry nahi — purani static image fallback ke roop mein */}
-                <img
-                  style={{ width: '200px', height: '250px', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.4)' }}
-                  src={Director}
-                  alt="Founder Director"
-                  className="img-fluid"
-                />
-                <p style={{ marginTop: '20px' }}>No Founder Director message available yet.</p>
-              </>
+              <p style={{ marginTop: '20px' }}>No Founder Director message available yet.</p>
             )}
 
             {items.map((item) => (
               <div key={item.id}>
-                {item.imagePath ? (
-                  <img
+                <div style={{ minHeight: '250px' }}>
+                  <DatabaseImage
                     style={{ width: '200px', height: '250px', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.4)' }}
-                    src={`${API_BASE}${item.imagePath}`}
+                    imagePath={item.imagePath}
                     alt={item.title}
                     className="img-fluid"
                   />
-                ) : (
-                  <img
-                    style={{ width: '200px', height: '250px', boxShadow: '0 4px 8px rgba(0, 0, 0, 0.4)' }}
-                    src={Director}
-                    alt="Founder Director"
-                    className="img-fluid"
-                  />
-                )}
+                </div>
 
                 <h2
                   style={{ position: 'relative', top: '-5px', transform: 'translateY(50%)' }}

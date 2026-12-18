@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, Link, useNavigate } from "react-router-dom";
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
 import './sjmc-theme.css';
-import akuLogo from '../asset/logo.webp';
+import DatabaseImage from './DatabaseImage';
 
 const Header = () => {
   const [showSocialConnect, setShowSocialConnect] = useState(false);
@@ -97,7 +97,13 @@ const Header = () => {
             {/* Left — University identity */}
             <div className="col-lg-3 col-md-4 col-12">
               <div className="sjmc-aku-brand d-flex align-items-center gap-2">
-                <img src={akuLogo} alt="Aryabhatta Knowledge University emblem" className="sjmc-aku-logo" />
+                <span className="sjmc-aku-logo-frame">
+                  <DatabaseImage
+                    imagePath={settings?.logoPath}
+                    alt={`${settings?.siteName || 'SJMC'} logo`}
+                    className="sjmc-aku-logo"
+                  />
+                </span>
                 <div>
                   <div className="sjmc-aku-name">Aryabhatta Knowledge University</div>
                   <div className="sjmc-aku-hindi">आर्यभट्ट ज्ञान विश्वविद्यालय</div>

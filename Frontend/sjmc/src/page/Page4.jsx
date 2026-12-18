@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Home from '../components/HomeButton';
-import { API_BASE, buildApiUrl } from '../utils/api';
+import { buildApiUrl } from '../utils/api';
+import DatabaseImage from '../components/DatabaseImage';
 
 const API_URL = buildApiUrl('/api/staff?activeOnly=true');
 
@@ -51,29 +52,18 @@ function Page4() {
                       padding: '16px',
                     }}
                   >
-                    {item.photoPath ? (
-                      <img
-                        src={`${API_BASE}${item.photoPath}`}
+                    <div style={{ width: '160px', height: '160px', margin: '0 auto 10px' }}>
+                      <DatabaseImage
+                        imagePath={item.photoPath}
                         alt={item.name}
                         style={{
-                          width: '160px',
-                          height: '160px',
+                          width: '100%',
+                          height: '100%',
                           objectFit: 'cover',
                           borderRadius: '8px',
-                          marginBottom: '10px',
                         }}
                       />
-                    ) : (
-                      <div
-                        style={{
-                          width: '160px',
-                          height: '160px',
-                          background: '#ddd',
-                          borderRadius: '8px',
-                          margin: '0 auto 10px',
-                        }}
-                      />
-                    )}
+                    </div>
                     <div style={{ fontWeight: 'bold', color: '#0d6efd', textTransform: 'uppercase' }}>
                       {item.name}
                     </div>

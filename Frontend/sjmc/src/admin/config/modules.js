@@ -277,6 +277,7 @@ export const modules = {
     ],
   },
 
+  
   courses: {
     key: 'courses',
     label: 'Courses',
@@ -285,21 +286,36 @@ export const modules = {
     endpoint: '/courses',
     titleField: 'name',
     imageField: 'imagePath',
+
     fields: [
       { name: 'name', label: 'Course Name', type: 'text', required: true, full: true },
       { name: 'description', label: 'Description', type: 'textarea', full: true },
       { name: 'duration', label: 'Duration', type: 'text' },
       { name: 'eligibility', label: 'Eligibility', type: 'text' },
+
+      { name: 'syllabusStructureJson', label: 'Semester, Subjects and Marks (JSON)', type: 'textarea', full: true, hint: 'Semester-wise course structure in JSON format.' },
+
+      { name: 'image', label: 'Course Image', type: 'file', image: true },
+
+      { name: 'syllabus2026File', label: 'Syllabus PDF 2026-2027', type: 'file', accept: 'application/pdf' },
+      { name: 'syllabus2025File', label: 'Syllabus PDF 2025-2026', type: 'file', accept: 'application/pdf' },
+      { name: 'syllabus2023File', label: 'Syllabus PDF 2023-2024', type: 'file', accept: 'application/pdf' },
+
+      { name: 'removeImage', label: 'Remove Course Image', type: 'checkbox' },
+      { name: 'removeSyllabus2026', label: 'Remove 2026-2027 PDF', type: 'checkbox' },
+      { name: 'removeSyllabus2025', label: 'Remove 2025-2026 PDF', type: 'checkbox' },
+      { name: 'removeSyllabus2023', label: 'Remove 2023-2024 PDF', type: 'checkbox' },
+
       { name: 'displayOrder', label: 'Display Order', type: 'number', default: 1 },
-      { name: 'isActive', label: 'Active', type: 'checkbox', default: true },
-      { name: 'image', label: 'Image', type: 'file', image: true },
+      { name: 'isActive', label: 'Active', type: 'checkbox', default: true }
     ],
+
     columns: [
       { key: 'thumb', label: 'Image' },
       { key: 'name', label: 'Course' },
       { key: 'duration', label: 'Duration' },
-      { key: 'status', label: 'Status' },
-    ],
+      { key: 'status', label: 'Status' }
+    ]
   },
 
   downloads: {

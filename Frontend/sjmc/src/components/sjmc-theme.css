@@ -53,6 +53,13 @@
   gap: 12px;
 }
 
+.sjmc-aku-logo-frame {
+  display: inline-flex;
+  height: 64px;
+  width: 64px;
+  flex: 0 0 64px;
+}
+
 .sjmc-aku-logo {
   height: 64px;
   width: 64px;
@@ -436,6 +443,10 @@
   width: 100%;
   height: 340px;
   object-fit: cover;
+}
+
+.sjmc-about-img-frame {
+  height: 340px;
 }
 
 .sjmc-about-text {
@@ -1065,9 +1076,14 @@
     text-align: center;
   }
 
+  .sjmc-aku-logo-frame,
   .sjmc-aku-logo {
     height: 56px;
     width: 56px;
+  }
+
+  .sjmc-aku-logo-frame {
+    flex-basis: 56px;
   }
 
   .sjmc-main-title {
@@ -1341,13 +1357,21 @@
 
 .sjmc-hero-reference .sjmc-hero-production {
     position: relative;
-    background-position: center;
-    background-size: cover;
     text-decoration: none;
     border-bottom: 4px solid var(--sjmc-orange);
 }
 
+.sjmc-hero-reference .sjmc-hero-production-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .sjmc-production-overlay {
+    position: relative;
+    z-index: 1;
     height: 100%;
     width: 100%;
     padding: 20px 12px;

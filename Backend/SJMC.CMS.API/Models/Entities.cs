@@ -136,15 +136,31 @@ namespace SJMC.CMS.API.Models
         [MaxLength(300)] public string? LinkUrl { get; set; }
     }
 
-    public class Course : BaseEntity
-    {
-        [Required, MaxLength(200)] public string Name { get; set; } = string.Empty;
-        public string? Description { get; set; }
-        [MaxLength(100)] public string? Duration { get; set; }
-        [MaxLength(250)] public string? Eligibility { get; set; }
-        public string? ImagePath { get; set; }
-    }
+public class Course : BaseEntity
+{
+    [Required, MaxLength(200)]
+    public string Name { get; set; } = string.Empty;
 
+    public string? Description { get; set; }
+
+    [MaxLength(100)]
+    public string? Duration { get; set; }
+
+    [MaxLength(250)]
+    public string? Eligibility { get; set; }
+
+    public string? ImagePath { get; set; }
+
+    // Semester, Subject and Marks details
+    public string? SyllabusStructureJson { get; set; }
+
+    // Syllabus PDF files
+    public string? Syllabus2026FilePath { get; set; }
+
+    public string? Syllabus2025FilePath { get; set; }
+
+    public string? Syllabus2023FilePath { get; set; }
+}
     public class DownloadItem : BaseEntity
     {
         [Required, MaxLength(200)] public string Title { get; set; } = string.Empty;
