@@ -7,7 +7,7 @@ import StudentLens from './components/StudentLens';
 
 // Pages
 
-import Page1 from './page/page1';
+import Course from './page/Course';
 import Page2 from './page/page2';
 import About from './page/About';
 import Page4 from './page/Page4';
@@ -128,7 +128,7 @@ function App() {
           <Route path="/Capacity_Building" element={<Capacity_Building/>} />
           <Route path="/Annual_Day" element={<Annual_Day/>} />
           <Route path="/CIPM_Student_Visit" element={<CIPM_Student_Visit />} />
-          <Route path="/MA" element={<Page1 />} />
+          <Route path="/MA" element={<Course />} />
           <Route path="/PhD" element={<Page2 />} />
           <Route path="/About" element={<About />} />
           <Route path="/Staff" element={<Page4 />} />
