@@ -1,11 +1,10 @@
+
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import MainContent from './components/Main';
 import Admission_popup from './components/Admission_popup';
 import StudentLens from './components/StudentLens';
-
-// Pages
 
 import Course from './page/Course';
 import Page2 from './page/page2';
@@ -62,6 +61,7 @@ import Page52 from './page/Page52';
 import Page53 from './page/page53';
 import Page54 from './page/Page54';
 import Page112 from './page/page112';
+
 import PKAHANI from './page/PKAHANI';
 import Wastemanegment from './page/Wastemanegment';
 import Project_Shield from './page/Project_Shield';
@@ -87,14 +87,12 @@ import Capacity_Building from './page/Capacity_Building';
 import Annual_Day from './page/Annual_Day';
 import CIPM_Student_Visit from './page/CIPM_Student_Visit';
 import Health from './page/Health';
+
 import AdminApp from './admin/AdminApp';
 import CmsPage from './page/CmsPage';
 import Chatbot from './components/Chatbot';
 import Contact from './page/Contact';
 
-
-
-// News
 import News1 from './News/News1';
 import News2 from './News/News2';
 import News3 from './News/News3';
@@ -118,17 +116,21 @@ function App() {
 
   return (
     <>
-    
-          {showAd && <Admission_popup onClose={handleCloseAd} />}
+      {showAd && <Admission_popup onClose={handleCloseAd} />}
 
       <BrowserRouter>
         <Routes>
-          
           <Route path="/" element={<MainContent />} />
-          <Route path="/Capacity_Building" element={<Capacity_Building/>} />
-          <Route path="/Annual_Day" element={<Annual_Day/>} />
+
+          <Route path="/Capacity_Building" element={<Capacity_Building />} />
+          <Route path="/Annual_Day" element={<Annual_Day />} />
           <Route path="/CIPM_Student_Visit" element={<CIPM_Student_Visit />} />
+
+          {/* Dynamic Course Detail */}
           <Route path="/MA" element={<Course />} />
+          <Route path="/MA/:id" element={<Course />} />
+
+          {/* Existing routes preserved */}
           <Route path="/PhD" element={<Page2 />} />
           <Route path="/About" element={<About />} />
           <Route path="/Staff" element={<Page4 />} />
@@ -152,9 +154,11 @@ function App() {
           <Route path="/Refresher_training" element={<Page21 />} />
           <Route path="/Student_activities" element={<Page22 />} />
           <Route path="/AdvisoryCommittee" element={<Page23 />} />
+
           <Route path="/Gallery" element={<Gallery />} />
-<Route path="/Some_moments" element={<Gallery />} />
-<Route path="/StudentLens" element={<StudentLens />} />
+          <Route path="/Some_moments" element={<Gallery />} />
+          <Route path="/StudentLens" element={<StudentLens />} />
+
           <Route path="/Consultant" element={<Page25 />} />
           <Route path="/Page26" element={<Page26 />} />
           <Route path="/Page27" element={<Page27 />} />
@@ -169,16 +173,19 @@ function App() {
           <Route path="/Page36" element={<Page36 />} />
           <Route path="/Page37" element={<Page37 />} />
           <Route path="/Page54" element={<Page54 />} />
+
           <Route path="/Health" element={<Health />} />
           <Route path="/Pbord" element={<Pbord />} />
           <Route path="/PBOS" element={<PBOS />} />
           <Route path="/Nikon" element={<Nikon />} />
+
           <Route path="/HindiDiwas_25" element={<HindiDiwas_25 />} />
           <Route path="/CampusConnection" element={<CampusConnection />} />
           <Route path="/GauraiyaDiwas" element={<GauraiyaDiwas />} />
           <Route path="/JagranSpeechCompetition" element={<JagranSpeechCompetition />} />
           <Route path="/IQACTrainingProgram" element={<IQACTrainingProgram />} />
           <Route path="/VJDivas" element={<VJDivas />} />
+
           <Route path="/Page38" element={<Page38 />} />
           <Route path="/Page39" element={<Page39 />} />
           <Route path="/Page40" element={<Page40 />} />
@@ -193,20 +200,23 @@ function App() {
           <Route path="/Page48" element={<Page48 />} />
           <Route path="/Page49" element={<Page49 />} />
           <Route path="/Page50" element={<Page50 />} />
+
           <Route path="/PKAHANI" element={<PKAHANI />} />
           <Route path="/Interaction" element={<Interaction />} />
           <Route path="/Aiworkshop" element={<Aiworkshop />} />
           <Route path="/Wastemanegment" element={<Wastemanegment />} />
           <Route path="/Project_Shield" element={<Project_Shield />} />
+
           <Route path="/Page51" element={<Page51 />} />
           <Route path="/GuestFaculty" element={<Page52 />} />
           <Route path="/board-of-studies" element={<Page53 />} />
+
           <Route path="/Seminar" element={<Seminar />} />
           <Route path="/Conference" element={<Conference />} />
           <Route path="/SmartClass" element={<SmartClass />} />
           <Route path="/VCMeet_2026" element={<VCMeet_2026 />} />
           <Route path="/Student_Interaction" element={<Student_Interaction />} />
-          <Route path="/Youth_Day" element={<Youth_Day/>} />
+          <Route path="/Youth_Day" element={<Youth_Day />} />
 
           <Route path="/News1" element={<News1 />} />
           <Route path="/News2" element={<News2 />} />
@@ -215,11 +225,11 @@ function App() {
           <Route path="/News5" element={<News5 />} />
           <Route path="/News6" element={<News6 />} />
           <Route path="/News7" element={<News7 />} />
+
           <Route path="/admin/*" element={<AdminApp />} />
           <Route path="/Contact" element={<Contact />} />
           <Route path="/content/:slug" element={<CmsPage />} />
           <Route path="*" element={<CmsPage />} />
-
         </Routes>
 
         <Chatbot />
